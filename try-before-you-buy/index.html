@@ -1930,15 +1930,7 @@ button.sf-menu__link::after {
 .tb-no { border: 1px solid var(--sf-border-hover); color: var(--sf-navy); }
 
 /* ---------- 100% ---------- */
-.tb-proof { background: var(--tb-green-tint); }
-.tb-proof { padding-block: clamp(52px, 5vw, 76px); }
-.tb-proof__grid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
-.tb-proof__fig { font-size: clamp(88px, 13vw, 168px); font-weight: 800; line-height: .9; letter-spacing: -.05em; color: var(--tb-green-dark); }
-.tb-proof__txt { font-size: clamp(20px, 2.1vw, 26px); font-weight: 700; line-height: 1.35; letter-spacing: -.3px; color: var(--sf-navy); max-width: 26em; margin-bottom: 18px; text-wrap: balance; }
-.tb-proof__sub { font-size: 18px; line-height: 1.7; max-width: 56ch; }
-.tb-proof__sub + .tb-proof__sub { margin-top: 12px; }
-.tb-proof__btn { margin-top: 28px; }
-
+.tb-proof__sub + 
 /* ---------- apply ---------- */
 .tb-apply { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(135deg, #2d63ad 0%, #1d4a8a 45%, #1a3560 100%); color: #fff; }
 .tb-apply::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px); background-size: 24px 24px; }
@@ -1976,8 +1968,7 @@ button.sf-menu__link::after {
 }
 @media (max-width: 600px) {
   .tb-btns, .tb-btns .sf-btn, .tb-proof .sf-btn { width: 100%; }
-  .tb-proof__grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .tb-row { grid-template-columns: minmax(0, 1fr); }
+    .tb-row { grid-template-columns: minmax(0, 1fr); }
   .tb-line > li { gap: 16px; }
   .tb-ba__split { grid-template-columns: minmax(0, 1fr); }
   .tb-ba__pane--before { border-right: 0; border-bottom: 2px dashed var(--sf-green); }
@@ -2131,9 +2122,28 @@ button.sf-menu__link::after {
 .cv-box, .cv-btn, .cv-cta { border-color: #e6edf5; }
 .cv-frame { transition: box-shadow .4s var(--sf-ease); }
 .ge5 .cv-frame, .ge5.cv-frame { box-shadow: 0 1px 3px rgba(20,40,80,.08), 0 22px 48px rgba(20,40,80,.16); }
-/* the 100% figure sits on the text's first line, not floating mid-band */
-.tb-proof__grid { align-items: start; }
-.tb-proof__fig { margin-top: -8px; }
+
+/* ---------- proof: a card with a full ring ---------- */
+.tb-proof { background: var(--sf-tint); border-top: 1px solid var(--sf-border); }
+.tb-pf { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; padding: clamp(28px, 4vw, 52px); background: #fff; border: 1px solid var(--sf-border); border-radius: var(--sf-r); box-shadow: var(--sf-shadow-card); }
+.tb-pf__ring { position: relative; width: clamp(170px, 18vw, 230px); aspect-ratio: 1; display: grid; place-content: center; text-align: center; }
+.tb-pf__ring svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tb-pf__arc { stroke-dasharray: 428; stroke-dashoffset: 0; }
+.tb-pf__num { position: relative; font-size: clamp(40px, 4.4vw, 56px); font-weight: 800; letter-spacing: -.04em; line-height: 1; color: var(--sf-navy); }
+.tb-pf__lab { position: relative; margin-top: 6px; font-size: 15px; font-weight: 700; color: var(--sf-green-ink); }
+.tb-pf__body .tb-title { margin-bottom: 14px; }
+.tb-pf__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 26px; border-top: 1px solid var(--sf-border); }
+.tb-pf__facts li { padding: 18px 18px 0 0; }
+.tb-pf__facts li + li { padding-left: 18px; border-left: 1px solid var(--sf-border); }
+.tb-pf__facts b { display: block; font-size: 22px; font-weight: 800; letter-spacing: -.02em; color: var(--sf-navy); line-height: 1.2; }
+.tb-pf__facts span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.45; color: var(--sf-muted); }
+.tb-pf .tb-proof__cta { margin-top: 28px; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .sf-reveal .tb-pf__arc { stroke-dashoffset: 428; transition: stroke-dashoffset 1.4s var(--sf-ease) .3s; }
+  .js .sf-reveal.is-in .tb-pf__arc { stroke-dashoffset: 0; }
+}
+@media (max-width: 960px) { .tb-pf { grid-template-columns: minmax(0, 1fr); } .tb-pf__ring { margin: 0 auto; } }
+@media (max-width: 600px) { .tb-pf__facts { grid-template-columns: minmax(0, 1fr); } .tb-pf__facts li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--sf-border); margin-top: 14px; padding-top: 14px; } }
 
 </style>
 </head>
@@ -2428,16 +2438,26 @@ button.sf-menu__link::after {
   </section>
 
   <section class="tb-band tb-proof" aria-labelledby="proof-title">
-    <div class="sf-wrap tb-proof__grid sf-reveal">
-      <p class="tb-proof__fig">100%</p>
-      <div>
-        <h2 class="tb-proof__txt" id="proof-title">Batting 1.000. So far, 100% have said yes.</h2>
-        <p class="tb-proof__sub">Every business that’s completed our Try Before You Buy process has chosen to move forward. Approximately seven businesses have completed the program so far.</p>
-        <p class="tb-proof__sub">We believe the best way to earn your business is to show you what we can do.</p>
-        <p class="tb-proof__sub">ImageWorks Creative has been designing websites since 1997. Nearly 30 years of experience, backed by an award-winning team of designers, developers, UX specialists, and creative professionals.</p>
-        <div class="tb-cta tb-proof__cta">
+    <div class="sf-wrap sf-reveal">
+      <div class="tb-pf">
+        <div class="tb-pf__ring" aria-hidden="true">
+          <svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="68" fill="none" stroke="#e3eef8" stroke-width="10"/><circle class="tb-pf__arc" cx="80" cy="80" r="68" fill="none" stroke="#80c34a" stroke-width="10" stroke-linecap="round" transform="rotate(-90 80 80)"/></svg>
+          <span class="tb-pf__num">100%</span>
+          <span class="tb-pf__lab">said yes</span>
+        </div>
+        <div class="tb-pf__body">
+          <p class="tb-eyebrow">Batting 1.000.</p>
+          <h2 class="tb-title" id="proof-title">So far, <em>100% have said yes.</em></h2>
+          <p class="tb-lead">Every business that’s completed our Try Before You Buy process has chosen to move forward. We believe the best way to earn your business is to show you what we can do.</p>
+          <ul class="tb-pf__facts">
+            <li><b>~7</b><span>businesses have completed the program</span></li>
+            <li><b>1997</b><span>designing websites since, nearly 30 years</span></li>
+            <li><b>Award-winning</b><span>designers, developers, UX and creative pros</span></li>
+          </ul>
+          <div class="tb-cta tb-proof__cta">
           <a class="sf-btn sf-btn--green tb-cta__btn" href="#apply">See Your Homepage Redesigned<svg class="sf-btn__arrow" width="15" height="15" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="tb-cta__alt tb-cta__alt--navy" href="https://calendly.com/scott-imageworkscreative/new-meeting">Book a Call</a>
+        </div>
         </div>
       </div>
     </div>
