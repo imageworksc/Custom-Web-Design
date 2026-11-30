@@ -1989,7 +1989,11 @@ button.sf-menu__link::after {
 }
 /* ---------- hero graphic: AI drafts, a person finishes (shared with the custom web page) ---------- */
 .tg-art { width: 100%; max-width: 640px; margin: 0 -24px 0 auto; }
-@media (min-width: 961px) { .tb-hero__grid { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); } }
+@media (min-width: 961px) {
+  .tb-hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  /* on a desktop the title holds one line */
+  .tb-hero h1 { white-space: nowrap; font-size: clamp(36px, 3.6vw, 52px); }
+}
 @media (max-width: 960px) { .tg-art { margin: 0 auto; } }
 .tg-art svg { display: block; width: 100%; height: auto; overflow: visible; }
 .tg-art__cap { margin-top: 10px; font-size: 16px; font-weight: 600; color: var(--sf-muted); text-align: center; }
