@@ -2145,6 +2145,18 @@ button.sf-menu__link::after {
 @media (max-width: 960px) { .tb-pf { grid-template-columns: minmax(0, 1fr); } .tb-pf__ring { margin: 0 auto; } }
 @media (max-width: 600px) { .tb-pf__facts { grid-template-columns: minmax(0, 1fr); } .tb-pf__facts li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--sf-border); margin-top: 14px; padding-top: 14px; } }
 
+/* ---------- intro: the offer beside the problems it answers ---------- */
+.tb-intro__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(36px, 6vw, 96px); align-items: center; }
+.tb-intro__copy .tb-title { max-width: 18ch; }
+.tb-intro__p strong { color: var(--sf-navy); font-weight: 700; }
+.tb-pain { border-top: 1px solid var(--sf-border); }
+.tb-pain li { display: flex; align-items: center; gap: 16px; padding: 18px 4px; border-bottom: 1px solid var(--sf-border); font-size: clamp(17px, 1.5vw, 20px); font-weight: 800; color: var(--sf-navy); line-height: 1.35; transition: padding-left .3s var(--sf-ease); }
+.tb-pain li:hover { padding-left: 10px; }
+.tb-pain__ic { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--tb-green-tint); color: var(--sf-green-ink); transition: background-color .3s var(--sf-ease), color .3s var(--sf-ease); }
+.tb-pain li:hover .tb-pain__ic { background: var(--sf-green); color: #fff; }
+.tb-pain__ic svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 960px) { .tb-intro__grid { grid-template-columns: minmax(0, 1fr); } }
+
 </style>
 </head>
 <body>
@@ -2371,11 +2383,18 @@ button.sf-menu__link::after {
   </section>
 
   <section class="tb-band tb-intro" aria-labelledby="intro-title">
-    <div class="sf-wrap tb-intro__col sf-reveal">
-      <h2 class="tb-intro__hook" id="intro-title">Let us show you what your website could become.</h2>
-      <p class="tb-intro__answer">Outdated website? Poor design? Generic template? A website that just isn’t performing?</p>
-      <p class="tb-intro__p">For select businesses, we’ll rethink your homepage content and navigation, then create a beautiful, custom design built around your brand.</p>
-      <p class="tb-intro__p">This isn’t a quick AI mockup. It’s real strategy, content, and creative direction from an experienced team that knows how to make websites stand out.</p>
+    <div class="sf-wrap tb-intro__grid sf-reveal">
+      <div class="tb-intro__copy">
+        <h2 class="tb-title" id="intro-title">Let us show you what your website <em>could become.</em></h2>
+        <p class="tb-intro__p">For select businesses, we’ll rethink your homepage content and navigation, then create a beautiful, custom design built around your brand.</p>
+        <p class="tb-intro__p"><strong>This isn’t a quick AI mockup.</strong> It’s real strategy, content, and creative direction from an experienced team that knows how to make websites stand out.</p>
+      </div>
+      <ul class="tb-pain" aria-label="Sound familiar?">
+          <li><span class="tb-pain__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8.5"/></svg></span><span>Outdated website?</span></li>
+          <li><span class="tb-pain__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13 7l3 3"/></svg></span><span>Poor design?</span></li>
+          <li><span class="tb-pain__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 9h16M10 9v11"/></svg></span><span>Generic template?</span></li>
+          <li><span class="tb-pain__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6 6 4-4 6 6"/><path d="M20 11v4h-4"/></svg></span><span>A website that just isn’t performing?</span></li>
+      </ul>
     </div>
   </section>
 
