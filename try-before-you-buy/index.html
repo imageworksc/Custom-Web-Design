@@ -1993,7 +1993,10 @@ button.sf-menu__link::after {
   .tb-hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   /* on a desktop the title holds one line */
   .tb-hero h1 { white-space: nowrap; font-size: clamp(36px, 3.6vw, 52px); }
+  /* and the lead runs in its three set lines */
+  .tb-hero__lead { max-width: none; white-space: nowrap; font-size: clamp(16px, 1.45vw, 20px); }
 }
+@media (max-width: 960px) { .tb-br { display: none; } }
 @media (max-width: 960px) { .tg-art { margin: 0 auto; } }
 .tg-art svg { display: block; width: 100%; height: auto; overflow: visible; }
 .tg-art__cap { margin-top: 10px; font-size: 16px; font-weight: 600; color: var(--sf-muted); text-align: center; }
@@ -2208,7 +2211,7 @@ button.sf-menu__link::after {
     <div class="sf-wrap tb-hero__grid">
       <div class="tb-hero__main">
         <h1 id="hero-title">Try Before <span class="tb-accent">You Buy.</span></h1>
-        <p class="tb-hero__lead">Want to see what we could do with your website? See your custom homepage redesign before you commit to buying.</p>
+        <p class="tb-hero__lead">Want to see what we could do with your website?<br class="tb-br"> See your custom homepage redesign before you<br class="tb-br"> commit to buying.</p>
         <div class="tb-cta">
           <a class="sf-btn sf-btn--green tb-cta__btn" href="#apply">See Your Homepage Redesigned<svg class="sf-btn__arrow" width="15" height="15" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="tb-cta__alt" href="https://calendly.com/scott-imageworkscreative/new-meeting">Book a Call</a>
