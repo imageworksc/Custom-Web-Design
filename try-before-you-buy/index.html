@@ -2179,6 +2179,20 @@ button.sf-menu__link::after {
 .tb-ba__cap b { color: var(--sf-navy); font-weight: 800; margin-right: 6px; }
 @media (max-width: 600px) { .tb-ba__pane--before { border-right: 0; border-bottom: 2px solid var(--sf-green); } }
 
+/* ---------- before and after: each whole homepage runs down its pane and back,
+   as the custom web page plays its client site. The pane is 720 x 500 of a
+   720-wide capture, so the run is 1 - 500 / the capture's height. ---------- */
+.tb-ba__pane { position: relative; aspect-ratio: 720 / 500; }
+.tb-ba__pane img.tb-ba__run { position: absolute; top: 0; left: 0; width: 100%; height: auto; max-width: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .tb-ba__run--before { animation: tb-run-before 46s ease-in-out infinite; }
+  .tb-ba__run--after  { animation: tb-run-after 46s ease-in-out infinite; }
+  .tb-ba__frame:hover .tb-ba__run { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) { .tb-ba__pane { overflow-y: auto; } .tb-ba__pane img.tb-ba__run { position: static; } }
+@keyframes tb-run-before { 0%, 6% { transform: translateY(0); } 46%, 54% { transform: translateY(-82.2%); } 94%, 100% { transform: translateY(0); } }
+@keyframes tb-run-after  { 0%, 6% { transform: translateY(0); } 46%, 54% { transform: translateY(-87.4%); } 94%, 100% { transform: translateY(0); } }
+
 </style>
 </head>
 <body>
@@ -2428,8 +2442,8 @@ button.sf-menu__link::after {
         <div class="tb-ba__frame">
           <div class="tb-ba__chrome"><i></i><i></i><i></i></div>
           <div class="tb-ba__split">
-            <figure class="tb-ba__pane tb-ba__pane--before"><span class="tb-ba__flag">Before</span><img src="img/mason-dixon-before.webp" width="1080" height="750" loading="lazy" alt="Mason Dixon Animal Emergency Hospital’s homepage before the redesign: a centred headline over a darkened photo, under an urgent-call banner"></figure>
-            <figure class="tb-ba__pane tb-ba__pane--after"><span class="tb-ba__flag">After</span><img src="img/mason-dixon-after.webp" width="1080" height="750" loading="lazy" alt="Mason Dixon Animal Emergency Hospital’s redesigned homepage: “Emergency Vet Care When Your Pet Can’t Wait”, with Call Now and Get Directions"></figure>
+            <figure class="tb-ba__pane tb-ba__pane--before"><span class="tb-ba__flag">Before</span><img class="tb-ba__run tb-ba__run--before" src="img/mason-dixon-before.webp" width="720" height="2808" loading="lazy" alt="Mason Dixon Animal Emergency Hospital’s homepage before the redesign, from top to bottom"></figure>
+            <figure class="tb-ba__pane tb-ba__pane--after"><span class="tb-ba__flag">After</span><img class="tb-ba__run tb-ba__run--after" src="img/mason-dixon-after.webp" width="720" height="3977" loading="lazy" alt="Mason Dixon Animal Emergency Hospital’s redesigned homepage, from top to bottom: “Emergency Vet Care When Your Pet Can’t Wait”"></figure>
           </div>
         </div>
         <p class="tb-ba__cap"><b>Homepage Redesign</b> Mason Dixon Animal Emergency Hospital</p>
