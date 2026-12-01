@@ -2169,6 +2169,16 @@ button.sf-menu__link::after {
 .tb-form .sf-btn { min-height: 48px; margin-top: 4px; }
 .tb-fine { margin-top: 10px; font-size: 14px; }
 
+/* ---------- before and after: the real homepages ---------- */
+.tb-ba__pane { display: block; min-height: 0; padding: 0; margin: 0; place-items: initial; overflow: hidden; }
+.tb-ba__pane img { display: block; width: 100%; height: auto; }
+.tb-ba__pane--before { border-right: 2px solid var(--sf-green); }
+.tb-ba__flag { z-index: 1; top: auto; bottom: 16px; box-shadow: 0 2px 8px rgba(20,40,80,.2); }
+.tb-ba__pane--after .tb-ba__flag { background: var(--sf-green); color: #fff; }
+.tb-ba__cap { margin-top: 16px; font-size: 16px; color: var(--sf-muted); }
+.tb-ba__cap b { color: var(--sf-navy); font-weight: 800; margin-right: 6px; }
+@media (max-width: 600px) { .tb-ba__pane--before { border-right: 0; border-bottom: 2px solid var(--sf-green); } }
+
 </style>
 </head>
 <body>
@@ -2418,10 +2428,11 @@ button.sf-menu__link::after {
         <div class="tb-ba__frame">
           <div class="tb-ba__chrome"><i></i><i></i><i></i></div>
           <div class="tb-ba__split">
-            <div class="tb-ba__pane tb-ba__pane--before"><span class="tb-ba__flag">Before</span><span class="tb-ba__note">Original homepage alongside the ImageWorks redesign. Use an actual project, both versions clearly labeled.</span></div>
-            <div class="tb-ba__pane tb-ba__pane--after"><span class="tb-ba__flag">After</span></div>
+            <figure class="tb-ba__pane tb-ba__pane--before"><span class="tb-ba__flag">Before</span><img src="img/mason-dixon-before.webp" width="1080" height="750" loading="lazy" alt="Mason Dixon Animal Emergency Hospital’s homepage before the redesign: a centred headline over a darkened photo, under an urgent-call banner"></figure>
+            <figure class="tb-ba__pane tb-ba__pane--after"><span class="tb-ba__flag">After</span><img src="img/mason-dixon-after.webp" width="1080" height="750" loading="lazy" alt="Mason Dixon Animal Emergency Hospital’s redesigned homepage: “Emergency Vet Care When Your Pet Can’t Wait”, with Call Now and Get Directions"></figure>
           </div>
         </div>
+        <p class="tb-ba__cap"><b>Homepage Redesign</b> Mason Dixon Animal Emergency Hospital</p>
       </div>
     </div>
   </section>
