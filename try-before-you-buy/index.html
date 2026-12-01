@@ -2194,6 +2194,23 @@ button.sf-menu__link::after {
 @keyframes tb-run-before { 0%, 2% { transform: translateY(0); } 31.2%, 54% { transform: translateY(-82.2%); } 83.2%, 100% { transform: translateY(0); } }
 @keyframes tb-run-after  { 0%, 2% { transform: translateY(0); } 46%, 54% { transform: translateY(-87.4%); } 98%, 100% { transform: translateY(0); } }
 
+/* ---------- qualify pop-up: opens below the line, designed ---------- */
+.tb-tip__pop { top: calc(100% + 14px); bottom: auto; width: min(360px, calc(100vw - 32px)); padding: 0; overflow: visible; border: 1px solid var(--sf-border); border-top: 0; box-shadow: 0 22px 48px rgba(6,20,44,.2), 0 2px 6px rgba(6,20,44,.06); transform: translateY(-6px); }
+.tb-tip__pop::before { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: auto; width: auto; height: 3px; border: 0; background: var(--sf-green); }
+.tb-tip__pop::after { top: -7px; left: 22px; width: 12px; height: 12px; border: 0; background: var(--sf-green); transform: rotate(45deg); z-index: -1; }
+.tb-tip__head { display: flex !important; align-items: center; gap: 10px; padding: 16px 18px 12px; border-bottom: 1px solid var(--sf-border-soft); margin: 0 !important; }
+.tb-tip__head b { margin: 0 !important; font-size: 16px; }
+.tb-tip__ic { display: grid !important; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--tb-green-tint); color: var(--sf-green-ink); flex: none; }
+.tb-tip__ic svg { width: 16px; height: 16px; }
+.tb-tip__item { display: grid !important; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; padding: 12px 18px 0; margin: 0 !important; font-size: 14.5px; line-height: 1.55; }
+.tb-tip__item:last-child { padding-bottom: 16px; }
+.tb-tip__item > svg { width: 16px; height: 16px; margin-top: 3px; color: var(--sf-green-ink); }
+.tb-tip__item > span { margin: 0 !important; }
+/* the hero clips its drifting washes; let the pop-up out past its foot, over the next band */
+.tb-hero { overflow: visible; z-index: 2; }
+.tb-hero .sf-hero__wash { overflow: hidden; }
+.tb-tip { z-index: 60; }
+
 </style>
 </head>
 <body>
@@ -2275,15 +2292,15 @@ button.sf-menu__link::after {
           <a class="sf-btn sf-btn--green tb-cta__btn" href="#apply">See Your Homepage Redesigned<svg class="sf-btn__arrow" width="15" height="15" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="tb-cta__alt" href="https://calendly.com/scott-imageworkscreative/new-meeting">Book a Call</a>
         </div>
-        <p class="tb-cta__phone">Or call or text <a href="tel:+17039287309"><strong>(703) 928-7309</strong></a></p>
         <p class="tb-note-sm">Limited availability.
           <span class="tb-tip">
             <button type="button" class="tb-tip__trigger" aria-expanded="false" aria-controls="qual-tip">Qualified businesses only<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="4.8" r="1" fill="currentColor"/></svg></button>
             <span class="tb-tip__pop" id="qual-tip" role="tooltip">
-              <b>Who qualifies?</b>
-              <span>For businesses ready to invest in a professionally designed website if they love what we create.</span>
-              <span>We agree on the project scope and pricing upfront, then show you our custom design before you decide whether to purchase.</span>
+              <span class="tb-tip__head"><span class="tb-tip__ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l5.5 2v4.2c0 3.3-2.3 5.8-5.5 6.8-3.2-1-5.5-3.5-5.5-6.8V3.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5.4 8.1l1.8 1.8 3.4-3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Who qualifies?</b></span>
+              <span class="tb-tip__item"><svg aria-hidden="true"><use href="#i-check"/></svg><span>Businesses ready to invest in a professionally designed website if they love what we create.</span></span>
+              <span class="tb-tip__item"><svg aria-hidden="true"><use href="#i-check"/></svg><span>We agree on scope and pricing upfront, then show you our custom design before you decide whether to purchase.</span></span>
             </span>
+          </span>
           </span>
         </p>
       </div>
