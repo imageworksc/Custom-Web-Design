@@ -2180,18 +2180,19 @@ button.sf-menu__link::after {
 @media (max-width: 600px) { .tb-ba__pane--before { border-right: 0; border-bottom: 2px solid var(--sf-green); } }
 
 /* ---------- before and after: each whole homepage runs down its pane and back,
-   as the custom web page plays its client site. The pane is 720 x 500 of a
+   at one and the same speed, so the shorter old page reaches its footer first
+   and waits there; as the custom web page plays its client site. The pane is 720 x 500 of a
    720-wide capture, so the run is 1 - 500 / the capture's height. ---------- */
 .tb-ba__pane { position: relative; aspect-ratio: 720 / 500; }
 .tb-ba__pane img.tb-ba__run { position: absolute; top: 0; left: 0; width: 100%; height: auto; max-width: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .tb-ba__run--before { animation: tb-run-before 36s cubic-bezier(.45, .05, .55, .95) infinite; }
-  .tb-ba__run--after  { animation: tb-run-after 36s cubic-bezier(.45, .05, .55, .95) infinite; }
+  .tb-ba__run--before { animation: tb-run-before 36s linear infinite; }
+  .tb-ba__run--after  { animation: tb-run-after 36s linear infinite; }
   .tb-ba__frame:hover .tb-ba__run { animation-play-state: paused; }
 }
 @media (prefers-reduced-motion: reduce) { .tb-ba__pane { overflow-y: auto; } .tb-ba__pane img.tb-ba__run { position: static; } }
-@keyframes tb-run-before { 0%, 2% { transform: translateY(0); } 46%, 54% { transform: translateY(-82.2%); } 94%, 100% { transform: translateY(0); } }
-@keyframes tb-run-after  { 0%, 2% { transform: translateY(0); } 46%, 54% { transform: translateY(-87.4%); } 94%, 100% { transform: translateY(0); } }
+@keyframes tb-run-before { 0%, 2% { transform: translateY(0); } 31.2%, 54% { transform: translateY(-82.2%); } 83.2%, 100% { transform: translateY(0); } }
+@keyframes tb-run-after  { 0%, 2% { transform: translateY(0); } 46%, 54% { transform: translateY(-87.4%); } 98%, 100% { transform: translateY(0); } }
 
 </style>
 </head>
