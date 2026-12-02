@@ -256,10 +256,10 @@
   100%      { opacity: 0; }
 }
 @keyframes tb-disc {
-  0%, 60%   { transform: scale(.88); opacity: .55; }
+  0%, 60%   { transform: scale(.88); opacity: 0; }
   69%       { transform: scale(1.06); opacity: 1; }
   76%, 93%  { transform: scale(1); opacity: 1; }
-  100%      { transform: scale(.88); opacity: .55; }
+  100%      { transform: scale(.88); opacity: 0; }
 }
 @keyframes tb-spark {
   0%, 67%   { opacity: 0; transform: scale(0) rotate(-40deg); }

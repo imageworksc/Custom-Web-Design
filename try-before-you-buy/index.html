@@ -2086,10 +2086,10 @@ button.sf-menu__link::after {
   100%      { opacity: 0; }
 }
 @keyframes tg-disc {
-  0%, 60%   { transform: scale(.88); opacity: .55; }
+  0%, 60%   { transform: scale(.88); opacity: 0; }
   69%       { transform: scale(1.06); opacity: 1; }
   76%, 93%  { transform: scale(1); opacity: 1; }
-  100%      { transform: scale(.88); opacity: .55; }
+  100%      { transform: scale(.88); opacity: 0; }
 }
 @keyframes tg-spark {
   0%, 67%   { opacity: 0; transform: scale(0) rotate(-40deg); }
@@ -2319,7 +2319,7 @@ button.sf-menu__link::after {
             <!-- the ground: a soft green disc behind the finished page and a dotted orbit -->
             <circle class="tg-disc" cx="452" cy="200" r="150" fill="#eef6e6"/>
             <circle class="tg-aiglow" cx="120" cy="196" r="130" fill="url(#tg-aiglow)"/>
-            <circle cx="452" cy="200" r="176" fill="none" stroke="#cfe3bd" stroke-width="1.4" stroke-dasharray="1 7" stroke-linecap="round"/>
+            <circle class="tg-disc" cx="452" cy="200" r="176" fill="none" stroke="#cfe3bd" stroke-width="1.4" stroke-dasharray="1 7" stroke-linecap="round"/>
 
             <!-- before: the generic pages, stacked -->
             <g class="tg-a tg-a1">
