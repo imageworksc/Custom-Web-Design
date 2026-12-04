@@ -2211,6 +2211,10 @@ button.sf-menu__link::after {
 .tb-hero .sf-hero__wash { overflow: hidden; }
 .tb-tip { z-index: 60; }
 
+/* "Qualified businesses only" is a note, not a call: no weight, no rule under it */
+.tb-tip__trigger { font-weight: inherit; color: inherit; border-bottom: 0; }
+.tb-tip__trigger:hover, .tb-tip__trigger:focus-visible { color: var(--sf-navy); }
+
 </style>
 </head>
 <body>
@@ -2292,6 +2296,7 @@ button.sf-menu__link::after {
           <a class="sf-btn sf-btn--green tb-cta__btn" href="#apply">See Your Homepage Redesigned<svg class="sf-btn__arrow" width="15" height="15" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="tb-cta__alt" href="https://calendly.com/scott-imageworkscreative/new-meeting">Book a Call</a>
         </div>
+        <p class="tb-cta__phone">Or call or text <a href="tel:+17039287309"><strong>(703) 928-7309</strong></a></p>
         <p class="tb-note-sm">Limited availability.
           <span class="tb-tip">
             <button type="button" class="tb-tip__trigger" aria-expanded="false" aria-controls="qual-tip">Qualified businesses only<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="4.8" r="1" fill="currentColor"/></svg></button>
