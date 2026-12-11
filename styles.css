@@ -1571,6 +1571,70 @@ a { color: inherit; }
 }
 
 /* --------------------------------------------------------------------------
+   READING COLUMN
+   The sections that are read rather than looked at sit in a centred 720px
+   column, the copy ranged left and running its full width, on a slimmer band
+   (the same device as We Make Websites Better). The bands with a drawing keep
+   the full shell.
+   -------------------------------------------------------------------------- */
+.wrap.wrap--read { max-width: calc(720px + 2 * var(--gutter)); }
+.band.band--read { padding-block: clamp(52px, 6vw, 80px); }
+.wrap--read :is(.sec-title, .lead, .sub-head) { max-width: none; }
+.wrap--read .sec-title { font-size: clamp(26px, 2.8vw, 36px); }
+
+/* why it matters: the aside beside the button, its link on a second line */
+@media (min-width: 701px) {
+  .wrap--read .cta-pair { flex-wrap: nowrap; }
+  .wrap--read .cta-aside { flex: 1; text-wrap: balance; }
+}
+
+/* how we build: the line drawn a size smaller */
+.wrap--read .process-item summary { grid-template-columns: 48px minmax(0, 1fr) 30px; gap: 0 20px; padding-block: 16px; }
+.wrap--read .process-n { inline-size: 48px; block-size: 48px; font-size: 16px; }
+.wrap--read .process::before { left: 23px; top: 30px; bottom: 30px; }
+.wrap--read .process-step + .process-step::before { left: 68px; }
+.wrap--read .process-text { padding: 0 0 24px 68px; }
+.wrap--read .process-text p { max-width: none; font-size: 16px; }
+.wrap--read .process-step h3 { font-size: 19px; }
+.wrap--read .process-mark { inline-size: 30px; block-size: 30px; }
+
+/* three ways: the name and its tag across the top of each row, the case
+   under them, in line with the name */
+.wrap--read .cms-row { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: clamp(22px, 2.6vw, 30px) clamp(20px, 2.6vw, 32px); }
+.wrap--read .cms-name { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: 2px 16px; }
+.wrap--read .cms-icon { grid-row: 1 / span 2; margin: 0; align-self: start; }
+.wrap--read .cms-name h3 { grid-column: 2; grid-row: 1; }
+.wrap--read .cms-name:not(:has(.cms-sub)) h3 { grid-row: 1 / span 2; }
+.wrap--read .compare-tag { grid-column: 3; grid-row: 1; font-size: 11px; letter-spacing: .08em; }
+.wrap--read .cms-name:not(:has(.cms-sub)) .compare-tag { grid-row: 1 / span 2; }
+.wrap--read .cms-sub { grid-column: 2 / -1; grid-row: 2; }
+.wrap--read .cms-text { padding-left: 64px; }
+.wrap--read .cms-text p { font-size: 16px; }
+
+/* direction: the two paragraphs to one measure */
+.wrap--read :is(.dir-lead, .dir-loop) { max-width: none; width: 100%; }
+
+/* FAQ: its heading over the list's own left edge */
+.sec-head.wrap--read { text-align: left; margin-bottom: 28px; }
+.wrap--read .faq { max-width: none; }
+.wrap--read .faq-item:not([open]) summary { padding-inline: 0; }
+
+@media (max-width: 600px) {
+  .wrap--read .process-item summary { grid-template-columns: 44px minmax(0, 1fr) 30px; gap: 0 14px; }
+  .wrap--read .process-n { inline-size: 44px; block-size: 44px; }
+  .wrap--read .process::before { left: 21px; }
+  .wrap--read .process-step + .process-step::before { left: 58px; }
+  .wrap--read .process-text { padding-left: 58px; }
+  .wrap--read .process-step h3 { font-size: 18px; }
+  .wrap--read .cms-name { grid-template-columns: 48px minmax(0, 1fr); }
+  .wrap--read :is(.cms-name, .cms-name:not(:has(.cms-sub))) h3 { grid-row: 1; }
+  .wrap--read :is(.cms-name, .cms-name:not(:has(.cms-sub))) .compare-tag { grid-column: 2; grid-row: 2; justify-self: start; }
+  .wrap--read .cms-icon { grid-row: 1 / span 2; align-self: center; }
+  .wrap--read .cms-sub { grid-column: 1 / -1; grid-row: 3; margin-top: 8px; }
+  .wrap--read .cms-text { padding-left: 0; }
+}
+
+/* --------------------------------------------------------------------------
    REVEAL
    -------------------------------------------------------------------------- */
 [data-anim="on"] .reveal {
