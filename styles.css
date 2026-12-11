@@ -1598,33 +1598,18 @@ a { color: inherit; }
 .wrap--read .process-step h3 { font-size: 19px; }
 .wrap--read .process-mark { inline-size: 30px; block-size: 30px; }
 
-/* three ways: on the full shell, not the reading column. On a tablet or phone
-   each has its name and tag across the top and the case under them; from
-   1000px each is a long row, the name on the left and its case across the
-   rest, which keeps the band short. */
-.wrap--ways .cms-row { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: clamp(22px, 2.6vw, 30px) clamp(20px, 2.6vw, 32px); }
-.wrap--ways .cms-name { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: 2px 16px; }
-.wrap--ways .cms-icon { grid-row: 1 / span 2; margin: 0; align-self: start; }
-.wrap--ways .cms-name h3 { grid-column: 2; grid-row: 1; }
-.wrap--ways .cms-name:not(:has(.cms-sub)) h3 { grid-row: 1 / span 2; }
-.wrap--ways .compare-tag { grid-column: 3; grid-row: 1; font-size: 11px; letter-spacing: .08em; }
-.wrap--ways .cms-name:not(:has(.cms-sub)) .compare-tag { grid-row: 1 / span 2; }
-.wrap--ways .cms-sub { grid-column: 2 / -1; grid-row: 2; }
-.wrap--ways .cms-text { padding-left: 64px; }
-.wrap--ways .cms-text p { font-size: 16px; }
-
-@media (min-width: 1000px) {
-  .wrap--ways .sec-title { max-width: none; }
-  .wrap--ways .lead { max-width: 92ch; }
-  .wrap--ways .cms-row { grid-template-columns: 290px minmax(0, 1fr); gap: 36px; align-items: center; padding: 24px 32px; }
-  .wrap--ways .cms-name { grid-template-columns: 48px minmax(0, 1fr); gap: 5px 14px; }
-  .wrap--ways :is(.cms-name, .cms-name:not(:has(.cms-sub))) h3 { grid-row: 1; align-self: end; }
-  .wrap--ways :is(.cms-name, .cms-name:not(:has(.cms-sub))) .compare-tag { grid-column: 2; grid-row: 2; justify-self: start; padding: 4px 8px; font-size: 10.5px; letter-spacing: .03em; white-space: nowrap; }
-  .wrap--ways .cms-icon { align-self: center; }
-  .wrap--ways .cms-sub { grid-column: 1 / -1; grid-row: 3; margin-top: 8px; }
-  .wrap--ways .cms-text { gap: 8px; padding-left: 0; }
-  .wrap--ways .cms-text p { font-size: 15.5px; line-height: 1.6; }
-}
+/* three ways: the name and its tag across the top of each row, the case
+   under them, in line with the name */
+.wrap--read .cms-row { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: clamp(22px, 2.6vw, 30px) clamp(20px, 2.6vw, 32px); }
+.wrap--read .cms-name { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: 2px 16px; }
+.wrap--read .cms-icon { grid-row: 1 / span 2; margin: 0; align-self: start; }
+.wrap--read .cms-name h3 { grid-column: 2; grid-row: 1; }
+.wrap--read .cms-name:not(:has(.cms-sub)) h3 { grid-row: 1 / span 2; }
+.wrap--read .compare-tag { grid-column: 3; grid-row: 1; font-size: 11px; letter-spacing: .08em; }
+.wrap--read .cms-name:not(:has(.cms-sub)) .compare-tag { grid-row: 1 / span 2; }
+.wrap--read .cms-sub { grid-column: 2 / -1; grid-row: 2; }
+.wrap--read .cms-text { padding-left: 64px; }
+.wrap--read .cms-text p { font-size: 16px; }
 
 /* direction: the two paragraphs to one measure */
 .wrap--read :is(.dir-lead, .dir-loop) { max-width: none; width: 100%; }
@@ -1641,12 +1626,12 @@ a { color: inherit; }
   .wrap--read .process-step + .process-step::before { left: 58px; }
   .wrap--read .process-text { padding-left: 58px; }
   .wrap--read .process-step h3 { font-size: 18px; }
-  .wrap--ways .cms-name { grid-template-columns: 48px minmax(0, 1fr); }
-  .wrap--ways :is(.cms-name, .cms-name:not(:has(.cms-sub))) h3 { grid-row: 1; }
-  .wrap--ways :is(.cms-name, .cms-name:not(:has(.cms-sub))) .compare-tag { grid-column: 2; grid-row: 2; justify-self: start; }
-  .wrap--ways .cms-icon { grid-row: 1 / span 2; align-self: center; }
-  .wrap--ways .cms-sub { grid-column: 1 / -1; grid-row: 3; margin-top: 8px; }
-  .wrap--ways .cms-text { padding-left: 0; }
+  .wrap--read .cms-name { grid-template-columns: 48px minmax(0, 1fr); }
+  .wrap--read :is(.cms-name, .cms-name:not(:has(.cms-sub))) h3 { grid-row: 1; }
+  .wrap--read :is(.cms-name, .cms-name:not(:has(.cms-sub))) .compare-tag { grid-column: 2; grid-row: 2; justify-self: start; }
+  .wrap--read .cms-icon { grid-row: 1 / span 2; align-self: center; }
+  .wrap--read .cms-sub { grid-column: 1 / -1; grid-row: 3; margin-top: 8px; }
+  .wrap--read .cms-text { padding-left: 0; }
 }
 
 /* --------------------------------------------------------------------------
