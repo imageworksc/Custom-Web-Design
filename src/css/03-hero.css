@@ -137,7 +137,7 @@
 }
 .cw-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, .84fr);
   gap: clamp(36px, 4.6vw, 60px);
   align-items: center;
   width: 100%;
@@ -157,11 +157,19 @@
   font-size: clamp(32px, 4.2vw, 48px);
   line-height: 1.12;
   letter-spacing: -.8px;
-  /* a ragged left column reads faster than a wide centred block */
-  max-width: 16ch;
+  /* the first sentence turns over two lines; the green one takes the third */
+  max-width: 24ch;
   text-wrap: balance;
 }
-.hero h1 .accent { color: var(--green-ink); }
+.hero h1 .accent { display: block; color: var(--green-ink); }
+
+/* what the page is, named over the headline */
+.cw-eyebrow {
+  margin-bottom: -10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--green-ink);
+}
 
 /* the deck's hero paragraph: 19px at 1.65, a step above the body */
 .hero-sub {
@@ -178,11 +186,13 @@
 .hero-lead { margin-top: -8px; }
 
 .hero .btn-row { margin-top: 4px; }
+.hero-note { font-size: 14px; font-weight: 600; color: var(--muted); }
 
 /* Staged entrance, built the way the home stages its own hero: each block
    lifts in on its own delay, and the green phrase lands last. `backwards`
    drops the fill afterwards so hover states still win. */
 @media (prefers-reduced-motion: no-preference) {
+  [data-hero-anim="on"] .cw-eyebrow,
   [data-hero-anim="on"] .hero h1,
   [data-hero-anim="on"] .hero-lead,
   [data-hero-anim="on"] .hero-sub,
@@ -201,7 +211,6 @@
   /* inline-block only where the phrase can't be pushed off the measure */
   @media (min-width: 640px) {
     [data-hero-anim="on"] .hero h1 .accent {
-      display: inline-block;
       animation: hero-in .8s var(--ease) .34s backwards;
     }
   }

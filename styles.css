@@ -268,6 +268,9 @@ a { color: inherit; }
 }
 .sec-title--wide { max-width: 27ch; }
 .sec-title em { font-style: normal; color: var(--green-ink); }
+/* a heading whose second sentence takes a line of its own */
+.sec-title:has(.sec-line) { max-width: none; }
+.sec-line { display: block; }
 .band--cta .sec-title em,
 .band--deep .sec-title em { color: var(--green); }
 
@@ -357,15 +360,17 @@ a { color: inherit; }
    Amazing" needs about 288 on one line, so nowrap made the button — and with
    it the whole hero column — 21px wider than the viewport. It was invisible:
    body clips its overflow, so scrollWidth stayed honest while the right of the
-   hero was quietly cut off. Below 380px the label is allowed to wrap and the
+   hero was quietly cut off. Below 480px the label is allowed to wrap and the
    fixed height becomes a floor. */
-@media (max-width: 380px) {
+@media (max-width: 480px) {
   .btn {
     white-space: normal;
     height: auto;
     min-height: 54px;
     padding-block: 15px;
     text-align: center;
+    line-height: 1.3;
+    text-wrap: balance;
   }
 }
 
@@ -511,7 +516,7 @@ a { color: inherit; }
 }
 .cw-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, .84fr);
   gap: clamp(36px, 4.6vw, 60px);
   align-items: center;
   width: 100%;
@@ -531,11 +536,19 @@ a { color: inherit; }
   font-size: clamp(32px, 4.2vw, 48px);
   line-height: 1.12;
   letter-spacing: -.8px;
-  /* a ragged left column reads faster than a wide centred block */
-  max-width: 16ch;
+  /* the first sentence turns over two lines; the green one takes the third */
+  max-width: 24ch;
   text-wrap: balance;
 }
-.hero h1 .accent { color: var(--green-ink); }
+.hero h1 .accent { display: block; color: var(--green-ink); }
+
+/* what the page is, named over the headline */
+.cw-eyebrow {
+  margin-bottom: -10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--green-ink);
+}
 
 /* the deck's hero paragraph: 19px at 1.65, a step above the body */
 .hero-sub {
@@ -552,11 +565,13 @@ a { color: inherit; }
 .hero-lead { margin-top: -8px; }
 
 .hero .btn-row { margin-top: 4px; }
+.hero-note { font-size: 14px; font-weight: 600; color: var(--muted); }
 
 /* Staged entrance, built the way the home stages its own hero: each block
    lifts in on its own delay, and the green phrase lands last. `backwards`
    drops the fill afterwards so hover states still win. */
 @media (prefers-reduced-motion: no-preference) {
+  [data-hero-anim="on"] .cw-eyebrow,
   [data-hero-anim="on"] .hero h1,
   [data-hero-anim="on"] .hero-lead,
   [data-hero-anim="on"] .hero-sub,
@@ -575,7 +590,6 @@ a { color: inherit; }
   /* inline-block only where the phrase can't be pushed off the measure */
   @media (min-width: 640px) {
     [data-hero-anim="on"] .hero h1 .accent {
-      display: inline-block;
       animation: hero-in .8s var(--ease) .34s backwards;
     }
   }
@@ -692,14 +706,17 @@ a { color: inherit; }
 /* --------------------------------------------------------------------------
    WHY YOUR WEBSITE DESIGN MATTERS — the call, with the offer beside it
    -------------------------------------------------------------------------- */
-/* A quieter line pointing at the offer further down, set over the primary
-   button: the same band, not a bolt-on bar. */
+/* The call, and beside it a quieter line pointing at the offer further down,
+   ruled off from the argument above by a hairline. */
 .cta-pair {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 14px;
-  margin-top: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  width: 100%;
+  margin-top: 12px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
 }
 .cta-aside {
   font-size: 16px;
@@ -734,7 +751,7 @@ a { color: inherit; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 0;
   max-width: none;
   font-size: var(--step-3);
   line-height: 1.15;
@@ -743,14 +760,14 @@ a { color: inherit; }
   display: block;
   position: relative;
   overflow: hidden;
-  block-size: 1.16em;
+  block-size: 1.3em;
   text-align: center;
 }
 .dirroll__track { display: flex; flex-direction: column; }
 .dirroll__track > span {
   display: block;
-  block-size: 1.16em;
-  line-height: 1.16em;
+  block-size: 1.3em;
+  line-height: 1.3em;
   white-space: nowrap;
   /* a light sweep, so the blue end still reads on the deep ground */
   background: linear-gradient(100deg, #9fcbf5 0%, #7fd3d8 50%, var(--green) 100%);
@@ -767,6 +784,9 @@ a { color: inherit; }
 }
 .dir-loop {
   max-width: 62ch;
+  margin-top: 8px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, .16);
   font-size: var(--step-1);
   line-height: 1.75;
   color: rgba(226, 238, 252, .7);
@@ -777,9 +797,9 @@ a { color: inherit; }
 }
 @keyframes dirroll {
   0%, 26%  { transform: translateY(0); }
-  33%, 59% { transform: translateY(-1.16em); }
-  66%, 92% { transform: translateY(-2.32em); }
-  100%     { transform: translateY(-3.48em); }
+  33%, 59% { transform: translateY(-1.3em); }
+  66%, 92% { transform: translateY(-2.6em); }
+  100%     { transform: translateY(-3.9em); }
 }
 
 /* --------------------------------------------------------------------------
@@ -962,16 +982,18 @@ a { color: inherit; }
   71%, 85%      { opacity: 1; transform: scale(1); }
 }
 
-@media (min-width: 1101px) {
-  .offer .btn-row { flex-wrap: nowrap; }
-  .offer .btn { padding-inline: 22px; }
+/* in a narrow column the two calls stack, and take the same width */
+@media (min-width: 641px) {
+  .offer .btn-row,
+  .duo-copy .btn-row,
+  .evolve-copy .btn-row { display: grid; grid-template-columns: minmax(0, max-content); }
 }
 @media (max-width: 860px) {
   .offer { grid-template-columns: minmax(0, 1fr); min-block-size: 0; }
   .offer-art { order: -1; }
   .offer-copy { padding: 28px var(--gutter) 44px; }
 }
-/* "Request Your Homepage Preview" needs about 320px on one line, more than a
+/* "Discuss Your Project & Get Pricing" needs about 320px on one line, more than a
    phone leaves, so the label wraps and the height becomes a floor. */
 @media (max-width: 560px) {
   .offer .btn {
@@ -1111,7 +1133,7 @@ a { color: inherit; }
   font-weight: 700;
   color: var(--green-ink);
 }
-/* No cards: one rail runs down the left through six numbered stops, each
+/* No cards: one rail runs down the left through seven numbered stops, each
    stage reads as a row beside it, and hairlines rule the rows apart. */
 .process {
   position: relative;
@@ -1241,6 +1263,7 @@ a { color: inherit; }
   [data-anim="on"] .process.is-revealed .process-step:nth-child(4) { animation-delay: 0.54s; }
   [data-anim="on"] .process.is-revealed .process-step:nth-child(5) { animation-delay: 0.68s; }
   [data-anim="on"] .process.is-revealed .process-step:nth-child(6) { animation-delay: 0.82s; }
+  [data-anim="on"] .process.is-revealed .process-step:nth-child(7) { animation-delay: 0.96s; }
 }
 @keyframes rail-draw { to { transform: scaleY(1); } }
 @keyframes step-in {
@@ -1263,6 +1286,7 @@ a { color: inherit; }
 /* The deck's one flourish in type: the phrase the section turns on, in the
    blue-to-green sweep and set italic, so it reads as a different voice. */
 .spectrum {
+  white-space: nowrap;
   font-style: italic;
   padding-right: .08em; /* the italic's overhang, or the clip cuts the last letter */
   background: var(--spectrum);
@@ -1288,7 +1312,7 @@ a { color: inherit; }
 @media (max-width: 900px) {
   .duo { grid-template-columns: minmax(0, 1fr); }
 }
-.diffviz svg { inline-size: 100%; block-size: auto; }
+.diffviz svg { inline-size: 100%; block-size: auto; overflow: visible; }
 
 /* The three copies bob as one, on the same beat, so they read as the same
    site; the custom one floats on its own longer clock, a shine crosses its
@@ -1370,7 +1394,7 @@ a { color: inherit; }
 @media (max-width: 600px) {
   .evo .ev-l { font-size: 15px; }
   .evo .ev-m { font-size: 12.5px; }
-  .evo .ev-d { font-size: 19px; }
+  .evo .ev-d { font-size: 17.5px; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

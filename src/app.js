@@ -66,7 +66,7 @@
   }
 
   /* ------------------------------------------------------------------
-     Both accordions — the six build stages and the FAQ — are exclusive,
+     Both accordions — the seven build stages and the FAQ — are exclusive,
      so opening one item closes another and the page can shift under the
      reader. After an item settles, bring it back into view if it ended
      up above the top edge or past the fold.

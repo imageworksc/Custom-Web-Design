@@ -174,6 +174,9 @@ a { color: inherit; }
 }
 .sec-title--wide { max-width: 27ch; }
 .sec-title em { font-style: normal; color: var(--green-ink); }
+/* a heading whose second sentence takes a line of its own */
+.sec-title:has(.sec-line) { max-width: none; }
+.sec-line { display: block; }
 .band--cta .sec-title em,
 .band--deep .sec-title em { color: var(--green); }
 
@@ -263,15 +266,17 @@ a { color: inherit; }
    Amazing" needs about 288 on one line, so nowrap made the button — and with
    it the whole hero column — 21px wider than the viewport. It was invisible:
    body clips its overflow, so scrollWidth stayed honest while the right of the
-   hero was quietly cut off. Below 380px the label is allowed to wrap and the
+   hero was quietly cut off. Below 480px the label is allowed to wrap and the
    fixed height becomes a floor. */
-@media (max-width: 380px) {
+@media (max-width: 480px) {
   .btn {
     white-space: normal;
     height: auto;
     min-height: 54px;
     padding-block: 15px;
     text-align: center;
+    line-height: 1.3;
+    text-wrap: balance;
   }
 }
 
