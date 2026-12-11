@@ -6,20 +6,23 @@ home: <https://imageworksc.github.io/imageworks-home/>
 Página estática sin dependencias ni framework. El marcado, los estilos y el
 comportamiento van en tres archivos separados, con la tipografía junto a ellos.
 
-La página no trae nav ni footer: es sólo el contenido, pensada para montarse
+La página principal no trae nav ni footer: es sólo el contenido, pensada para montarse
 dentro del chrome del sitio.
 
-Los textos y las secciones son exactamente los del deck del 17 de noviembre
-(`custom web nov 17.html`): doce bandas, sin nada de más ni de menos. El deck
-trae su propio CSS; aquí se reconstruye sobre el sistema de esta página
-(tokens, esquina de 2px, bandas), no se copia.
+Autor: **Sam Aponte**
 
-Dos cosas no salen del deck tal cual:
+El proyecto tiene dos páginas:
 
-- El hero conserva el kit (estructura, tipografía, componentes, paleta) donde
-  el deck deja el marcador "PORTRAIT MONTAGE", hasta que exista ese montaje.
-- La v2 del deck quita el portafolio ("See What Custom Looks Like"); la página
-  ya no lo lleva.
+| Página | Dirección |
+|---|---|
+| Custom Web Design | <https://imageworksc.github.io/Custom-Web-Design/> |
+| Try Before You Buy | <https://imageworksc.github.io/Custom-Web-Design/try-before-you-buy/> |
+
+La primera tiene diez secciones: hero, por qué importa el diseño, cómo
+construimos (siete pasos), las tres formas de hacer una web, dirección, Try
+Before You Buy, negocios distintos, Website Evolution, preguntas y cierre. Las
+secciones de lectura van en una columna de 720px; las que llevan un gráfico
+ocupan todo el ancho.
 
 ## Uso
 
@@ -32,17 +35,24 @@ Abre [`index.html`](index.html) en el navegador. No hay servidor ni dependencias
 ├── index.html           # Marcado — enlaza styles.css y app.js
 ├── styles.css           # Todos los estilos, en orden de cascada
 ├── app.js               # Todo el comportamiento
-├── fonts/               # Plus Jakarta Sans (subconjunto latin, variable)
 ├── build.ps1            # Ensambla los tres archivos desde src/
-└── src/
-    ├── head.html        # <head>: meta, Open Graph, JSON-LD
-    ├── body.html        # Marcado de la página — las 12 secciones
-    ├── app.js           # Reveals y los dos acordeones (etapas y FAQ)
-    └── css/
-        ├── 01-tokens.css   # Paleta y escalas, tomadas del home
-        ├── 02-base.css     # Reset, tipografía, bandas, botones, utilidades
-        ├── 03-hero.css     # El hero y sus gradientes
-        └── 04-sections.css # Las demás secciones, responsive e impresión
+├── fonts/               # Plus Jakarta Sans (subconjunto latin, variable)
+├── images/              # La captura del hero
+├── embeds/              # La web del cliente que se reproduce en el hero
+├── src/
+│   ├── head.html        # <head>: meta, Open Graph, JSON-LD
+│   ├── body.html        # Marcado de la página
+│   ├── app.js           # Reveals, acordeones y la web del hero
+│   └── css/
+│       ├── 01-tokens.css   # Paleta y escalas, tomadas del home
+│       ├── 02-base.css     # Reset, tipografía, bandas, botones, utilidades
+│       ├── 03-hero.css     # El hero y sus gradientes
+│       └── 04-sections.css # Las demás secciones, responsive e impresión
+└── try-before-you-buy/  # Segunda página, se edita directamente
+    ├── index.html
+    ├── styles.css
+    ├── app.js
+    └── img/
 ```
 
 Los tres archivos de la raíz se generan: edita `src/`, no ellos.
@@ -96,7 +106,8 @@ saltar a su ancla — una para el navegador y otra para el scroll suave.
 - Confirmar la URL canónica en [`src/head.html`](src/head.html) — el deck la trae
   como marcador de posición y aquí está puesta a `/custom-web-design/`
 - Añadir `og:image` cuando exista la imagen
-- El montaje vertical de un sitio real para el hero, si se quiere sustituir el kit
+- Conectar el formulario de Try Before You Buy: hoy valida y muestra el
+  agradecimiento, pero no envía los datos a ningún sitio
 
 ## Licencia
 

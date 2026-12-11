@@ -61,16 +61,11 @@ foreach ($token in $assets.Keys) {
 # The images the markup points at, handled the way the font is: a relative
 # path in index.html, a data URI in the single-file preview. The path carries
 # a hash of the file for the same reason the stylesheet link does: Pages
-# caches images for ten minutes, and a redrawn character would otherwise
+# caches images for ten minutes, and a redrawn image would otherwise
 # show its old self to anyone who had just been on the page.
-# The fitting-room characters are drawn in the markup; the hero's client
-# homepage is the one image.
+# The hero's client homepage is the one image.
 $bodyAssets = [ordered]@{
     '__ASSET_HERO_SITE__' = @{ Path = 'images/montage-crown-point.webp'; Mime = 'image/webp' }
-}
-    '__ASSET_TBYB_CONTRACT__' = @{ Path = 'images/tbyb-contractor.webp'; Mime = 'image/webp' }
-    '__ASSET_TBYB_TECH__' = @{ Path = 'images/tbyb-tech.webp'; Mime = 'image/webp' }
-    '__ASSET_TBYB_LAW__' = @{ Path = 'images/tbyb-law-firm.webp'; Mime = 'image/webp' }
 }
 
 $body = Read-Src 'body.html'
@@ -127,7 +122,21 @@ $utf8 = New-Object System.Text.UTF8Encoding($false)
 [IO.File]::WriteAllText((Join-Path $rootDir 'app.js'),     $js,        $utf8)
 
 # --------------------------------------------------------------------------
-# 2. the single-file preview — no doctype/html/head/body, the host wraps it.
+# 2. the Try Before You Buy page — written by hand, not assembled. Only the
+# hashes on its two links are kept up to date, for the reason above.
+# --------------------------------------------------------------------------
+$tbybDir  = Join-Path $rootDir 'try-before-you-buy'
+$tbybPath = Join-Path $tbybDir 'index.html'
+$tbyb     = [IO.File]::ReadAllText($tbybPath)
+foreach ($file in 'styles.css', 'app.js') {
+    $stamp   = Get-Stamp ([IO.File]::ReadAllText((Join-Path $tbybDir $file)))
+    $pattern = '"' + [regex]::Escape($file) + '(\?v=\w+)?"'
+    $tbyb    = [regex]::Replace($tbyb, $pattern, ('"{0}?v={1}"' -f $file, $stamp))
+}
+[IO.File]::WriteAllText($tbybPath, $tbyb, $utf8)
+
+# --------------------------------------------------------------------------
+# 3. the single-file preview — no doctype/html/head/body, the host wraps it.
 # Everything here runs after the body, so the one line app.js would otherwise
 # have run before it is repeated up front; without it the hero paints at rest
 # and then plays its entrance.
