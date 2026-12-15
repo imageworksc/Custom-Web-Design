@@ -11,21 +11,17 @@
 .band.band--asset {
   display: grid;
   align-items: center;
-  min-block-size: clamp(620px, 50vw, 780px);
-  padding-block: clamp(64px, 7vw, 104px);
+  min-block-size: clamp(520px, 42vw, 640px);
+  padding-block: clamp(52px, 6vw, 80px);
   background: linear-gradient(120deg, #0a1c38 0%, #0f2f57 46%, #1a5596 100%);
 }
 .asset-copy { max-width: min(540px, 45vw); gap: 20px; }
-.asset-title {
-  font-size: clamp(34px, 4vw, 56px);
-  line-height: 1.06;
-  letter-spacing: -.03em;
-}
+.asset-title { font-size: clamp(26px, 2.8vw, 36px); }
 .asset-title em { font-style: normal; white-space: nowrap; color: var(--green); }
 .asset-sub {
-  font-size: clamp(19px, 1.6vw, 22px);
+  font-size: 18px;
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.5;
   color: #fff;
 }
 
@@ -184,11 +180,12 @@
 }
 
 /* --------------------------------------------------------------------------
-   TRY BEFORE YOU BUY — the offer, beside a real before and after
+   TRY BEFORE YOU BUY — the offer, beside a homepage coming together
    -------------------------------------------------------------------------- */
 /* the hero's ground again: its green and blue washes over white */
 .band.band--offer {
   overflow: hidden;
+  padding-block: clamp(40px, 4vw, 60px);
   background:
     radial-gradient(46% 70% at 4% 0%, rgba(128, 195, 74, .26), rgba(128, 195, 74, 0) 100%),
     radial-gradient(52% 80% at 100% 12%, rgba(18, 102, 181, .24), rgba(18, 102, 181, 0) 100%),
@@ -196,119 +193,142 @@
 }
 .offer {
   display: grid;
-  grid-template-columns: minmax(0, .76fr) minmax(0, 1.24fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   gap: clamp(36px, 5vw, 72px);
   align-items: center;
 }
-.offer-title {
-  font-size: clamp(40px, 5vw, 68px);
-  line-height: 1;
-  letter-spacing: -.035em;
-}
-.offer-title em { display: block; font-style: normal; color: var(--green-ink); }
 .offer .btn-row { margin-top: 8px; }
 
-/* One homepage over the other, the old one cut at the divider. --cut is where
-   the divider stands; it sways by itself until someone takes hold of it. */
-@property --cut {
-  syntax: '<percentage>';
-  inherits: true;
-  initial-value: 50%;
+/* The page is a flat plane in space with its sections as separate pieces over
+   it, so the same markup can lie on the table, come apart, and stand up.
+   At rest, and without motion, it is the finished page. */
+.assembly {
+  --page-w: clamp(230px, 28vw, 390px);
+  display: grid;
+  place-items: center;
+  min-block-size: calc(var(--page-w) * 1.2);
+  perspective: 1700px;
 }
-.compare { min-width: 0; }
-.compare-frame {
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 2px 6px rgba(20, 40, 80, .08), 0 44px 80px -32px rgba(20, 40, 80, .5);
-}
-.compare-stage {
+.assembly-page {
   position: relative;
-  aspect-ratio: 3 / 2;
-  overflow: hidden;
-  cursor: ew-resize;
-  touch-action: pan-y;
-  user-select: none;
-  -webkit-user-select: none;
+  inline-size: var(--page-w);
+  aspect-ratio: 1000 / 1108;
+  transform-style: preserve-3d;
+  transform: rotateX(8deg) rotateY(-18deg) rotateZ(2deg) scale(1);
 }
-.compare-stage img {
+.assembly-plan {
   position: absolute;
   inset: 0;
   inline-size: 100%;
   block-size: 100%;
-  object-fit: cover;
-  object-position: top;
-  pointer-events: none;
-}
-.compare-stage .compare-before { clip-path: inset(0 calc(100% - var(--cut)) 0 0); }
-.compare-flag {
-  position: absolute;
-  inset-block-end: 16px;
-  padding: 8px 14px;
-  border-radius: var(--r);
-  font-size: 14px;
-  font-weight: 800;
-  line-height: 1;
-  box-shadow: 0 4px 14px rgba(6, 20, 44, .3);
-}
-.compare-flag--before { inset-inline-start: 16px; background: #fff; color: var(--navy); }
-.compare-flag--after { inset-inline-end: 16px; background: var(--green); color: #14300a; }
-.compare-line {
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: var(--cut);
-  inline-size: 4px;
-  margin-inline-start: -2px;
-  background: var(--green);
-  pointer-events: none;
-}
-.compare-line svg {
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-start: 50%;
-  inline-size: 56px;
-  block-size: 56px;
-  max-width: none;
-  padding: 15px;
-  border: 4px solid #fff;
-  border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 8px 24px rgba(6, 20, 44, .35);
+  border-radius: 4px;
+  box-shadow: 0 34px 60px -16px rgba(20, 40, 80, .42);
   fill: none;
+  stroke: #7fa8d6;
+  stroke-width: 4;
+  stroke-dasharray: 14 10;
+}
+.assembly-plan .plan-fill { fill: #f1f7fe; stroke: var(--blue); stroke-width: 6; stroke-dasharray: none; }
+
+.piece {
+  --up: calc(var(--page-w) * .32);  /* how high it hangs before it drops */
+  --z: 1px;  /* where it comes to rest over the plan */
+  position: absolute;
+  inset-inline-start: 0;
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: 2px;
+  transform: translateZ(var(--z));
+  backface-visibility: hidden;
+}
+/* each where it stands on the page: its top over 1108, its left over 1000 */
+.piece--header { inset-block-start: 0; --up: calc(var(--page-w) * .4); }
+.piece--hero { inset-block-start: 10.018%; --up: calc(var(--page-w) * .37); }
+.piece--perks { inset-block-start: 37.455%; --up: calc(var(--page-w) * .34); }
+.piece--pickup { inset-block-start: 55.505%; --up: calc(var(--page-w) * .31); }
+.piece--same-day { inset-block-start: 77.708%; --up: calc(var(--page-w) * .28); }
+.piece--pickup-card,
+.piece--same-day-card { --z: 14px; inline-size: 29.4%; box-shadow: 0 8px 18px rgba(20, 40, 80, .28); }
+.piece--pickup-card { inset-block-start: 57.942%; inset-inline-start: 21.8%; --up: calc(var(--page-w) * .44); }
+.piece--same-day-card { inset-block-start: 80.144%; inset-inline-start: 48.7%; --up: calc(var(--page-w) * .42); }
+
+.assembly-tick {
+  position: absolute;
+  inset-block-start: -28px;
+  inset-inline-end: -28px;
+  inline-size: 64px;
+  block-size: 64px;
+  overflow: visible;
+  fill: var(--green);
   stroke: #fff;
-  stroke-width: 3;
+  stroke-width: 4;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 6px 12px rgba(20, 40, 80, .3));
+  transform: translateZ(40px);
 }
-/* the range is there for the keyboard and screen readers; the pointer drags
-   anywhere on the picture */
-.compare-range {
-  position: absolute;
-  inset: 0;
-  inline-size: 100%;
-  block-size: 100%;
-  margin: 0;
-  opacity: 0;
-  pointer-events: none;
-}
-.compare-range:focus-visible + .compare-line svg { box-shadow: var(--ring); }
-@media (max-width: 600px) {
-  .compare-flag { inset-block-end: 10px; padding: 6px 9px; font-size: 12px; }
-  .compare-flag--before { inset-inline-start: 10px; }
-  .compare-flag--after { inset-inline-end: 10px; }
-  .compare-line svg { inline-size: 46px; block-size: 46px; padding: 11px; }
-}
-.compare-cap { margin-top: 18px; font-size: 15px; color: var(--muted); }
-.compare-cap b { margin-right: 6px; font-weight: 800; color: var(--navy); }
+.assembly-tick path { fill: none; }
+
+/* One round: the pieces appear over the plan (0-12%), hang there, drop in
+   page order (22-50%), the page stands up (52-62%), is ticked, holds, and
+   lies down again as it comes apart. */
 @media (prefers-reduced-motion: no-preference) {
-  .compare.is-revealed:not(.is-held) .compare-stage { animation: compare-sway 9s cubic-bezier(.65, 0, .35, 1) .5s infinite; }
+  .assembly-page { animation: page-stand 11s cubic-bezier(.6, 0, .2, 1) infinite; }
+  .assembly-tick { animation: page-tick 11s var(--ease) infinite; }
+  .piece { animation: 11s cubic-bezier(.5, 0, .2, 1) infinite; }
+  .piece--header { animation-name: drop-1; }
+  .piece--hero { animation-name: drop-2; }
+  .piece--perks { animation-name: drop-3; }
+  .piece--pickup { animation-name: drop-4; }
+  .piece--same-day { animation-name: drop-5; }
+  .piece--pickup-card { animation-name: drop-6; }
+  .piece--same-day-card { animation-name: drop-7; }
+  .assembly.is-held * { animation-play-state: paused; }
 }
-@keyframes compare-sway {
-  0%, 100% { --cut: 50%; }
-  20%, 34% { --cut: 22%; }
-  66%, 80% { --cut: 78%; }
+@keyframes page-stand {
+  0%, 50%, 100% { transform: rotateX(52deg) rotateY(0deg) rotateZ(-38deg) scale(.86); }
+  62%, 91%      { transform: rotateX(8deg) rotateY(-18deg) rotateZ(2deg) scale(1); }
+}
+@keyframes page-tick {
+  0%, 61%   { opacity: 0; transform: translateZ(40px) scale(.2); }
+  65%       { opacity: 1; transform: translateZ(40px) scale(1.2); }
+  68%, 88%  { opacity: 1; transform: translateZ(40px) scale(1); }
+  91%, 100% { opacity: 0; transform: translateZ(40px) scale(.2); }
+}
+@keyframes drop-1 {
+  0%, 0%, 100% { opacity: 0; transform: translateZ(calc(var(--up) * 1.4)); }
+  6%, 22% { opacity: 1; transform: translateZ(var(--up)); }
+  28%, 93% { opacity: 1; transform: translateZ(var(--z)); }
+}
+@keyframes drop-2 {
+  0%, 1%, 100% { opacity: 0; transform: translateZ(calc(var(--up) * 1.4)); }
+  7%, 25.5% { opacity: 1; transform: translateZ(var(--up)); }
+  31.5%, 93% { opacity: 1; transform: translateZ(var(--z)); }
+}
+@keyframes drop-3 {
+  0%, 2%, 100% { opacity: 0; transform: translateZ(calc(var(--up) * 1.4)); }
+  8%, 29% { opacity: 1; transform: translateZ(var(--up)); }
+  35%, 93% { opacity: 1; transform: translateZ(var(--z)); }
+}
+@keyframes drop-4 {
+  0%, 3%, 100% { opacity: 0; transform: translateZ(calc(var(--up) * 1.4)); }
+  9%, 32.5% { opacity: 1; transform: translateZ(var(--up)); }
+  38.5%, 93% { opacity: 1; transform: translateZ(var(--z)); }
+}
+@keyframes drop-5 {
+  0%, 4%, 100% { opacity: 0; transform: translateZ(calc(var(--up) * 1.4)); }
+  10%, 36% { opacity: 1; transform: translateZ(var(--up)); }
+  42%, 93% { opacity: 1; transform: translateZ(var(--z)); }
+}
+@keyframes drop-6 {
+  0%, 5%, 100% { opacity: 0; transform: translateZ(calc(var(--up) * 1.4)); }
+  11%, 39.5% { opacity: 1; transform: translateZ(var(--up)); }
+  45.5%, 93% { opacity: 1; transform: translateZ(var(--z)); }
+}
+@keyframes drop-7 {
+  0%, 6%, 100% { opacity: 0; transform: translateZ(calc(var(--up) * 1.4)); }
+  12%, 43% { opacity: 1; transform: translateZ(var(--up)); }
+  49%, 93% { opacity: 1; transform: translateZ(var(--z)); }
 }
 
 /* in a narrow column the two calls stack, and take the same width */
@@ -319,6 +339,7 @@
 }
 @media (max-width: 900px) {
   .offer { grid-template-columns: minmax(0, 1fr); }
+  .assembly { --page-w: clamp(220px, 60vw, 360px); min-block-size: calc(var(--page-w) * 1.3); margin-block-start: 12px; }
 }
 /* "Discuss Your Project & Get Pricing" needs about 320px on one line, more than a
    phone leaves, so the label wraps and the height becomes a floor. */

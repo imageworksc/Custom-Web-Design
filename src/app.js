@@ -187,35 +187,18 @@
   }
 
   /* ------------------------------------------------------------------
-     Before and after. The divider sways on its own, in the stylesheet,
-     until a pointer or the keyboard takes it; from then on it stays where
-     it is put.
+     The homepage that puts itself together beside the offer. The motion is
+     in the stylesheet; it waits here until it can be seen, so the reader
+     meets it at the start.
      ------------------------------------------------------------------ */
-  function setupCompare() {
-    const figure = document.querySelector('.compare');
-    if (!figure) return;
-    const stage = figure.querySelector('.compare-stage');
-    const range = figure.querySelector('.compare-range');
+  function setupAssembly() {
+    const assembly = document.querySelector('.assembly');
+    if (!assembly || reduced.matches || !('IntersectionObserver' in window)) return;
 
-    const place = (percent) => {
-      const cut = Math.min(Math.max(percent, 0), 100);
-      figure.classList.add('is-held');
-      stage.style.setProperty('--cut', `${cut}%`);
-      range.value = cut;
-    };
-    const follow = (event) => {
-      const box = stage.getBoundingClientRect();
-      place(((event.clientX - box.left) / box.width) * 100);
-    };
-
-    stage.addEventListener('pointerdown', (event) => {
-      stage.setPointerCapture(event.pointerId);
-      follow(event);
-    });
-    stage.addEventListener('pointermove', (event) => {
-      if (stage.hasPointerCapture(event.pointerId)) follow(event);
-    });
-    range.addEventListener('input', () => place(Number(range.value)));
+    assembly.classList.add('is-held');
+    new IntersectionObserver(([entry]) => {
+      assembly.classList.toggle('is-held', !entry.isIntersecting);
+    }, { threshold: 0.35 }).observe(assembly);
   }
 
   function init() {
@@ -223,7 +206,7 @@
     setupAccordions();
     setupShowcase();
     setupWall();
-    setupCompare();
+    setupAssembly();
   }
 
   if (document.readyState === 'loading') {
