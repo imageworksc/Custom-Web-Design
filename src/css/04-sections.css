@@ -13,7 +13,6 @@
   align-items: center;
   min-block-size: clamp(520px, 42vw, 640px);
   padding-block: clamp(52px, 6vw, 80px);
-  background: linear-gradient(120deg, #0a1c38 0%, #0f2f57 46%, #1a5596 100%);
 }
 .asset-copy { max-width: min(540px, 45vw); gap: 20px; }
 .asset-title { font-size: clamp(26px, 2.8vw, 36px); }
@@ -25,33 +24,29 @@
   color: #fff;
 }
 
-/* The wall: three columns of homepages on one tilted plane, each drifting the
-   other way to its neighbour. app.js doubles every column so the drift closes
-   on itself, and holds it while the band is off screen. */
+/* The wall: three straight columns of homepages, each drifting the other way
+   to its neighbour. app.js doubles every column so the drift closes on
+   itself, and holds it while the band is off screen. */
 .band--asset > .wall {
   position: absolute;
-  inset: 0 0 0 48%;
-  perspective: 1500px;
-  -webkit-mask-image: linear-gradient(90deg, transparent 4%, #000 20%);
-          mask-image: linear-gradient(90deg, transparent 4%, #000 20%);
+  inset: 0 0 0 54%;
+  overflow: hidden;
 }
-/* The plane is the band and a margin for the tilt; the columns run on below
-   it, so one run of four pages always covers what can be seen. */
+/* The columns run on below the band, so one run of four pages always covers
+   what can be seen. */
 .wall-plane {
   position: absolute;
-  inset-block: -16%;
-  inset-inline-start: 11%;
+  inset: -40px 0 0;
   display: grid;
-  grid-template-columns: repeat(3, clamp(220px, 20vw, 320px));
+  grid-template-columns: repeat(3, max(200px, 17vw));
   gap: 22px;
-  transform: rotateX(16deg) rotateY(-14deg) rotateZ(7deg);
 }
 .wall-col { display: grid; gap: 22px; align-content: start; }
 .wall-col img {
   inline-size: 100%;
   block-size: auto;
   border-radius: 8px;
-  box-shadow: 0 24px 48px -12px rgba(2, 10, 26, .6);
+  box-shadow: 0 14px 30px -10px rgba(2, 10, 26, .5);
 }
 .wall-col:nth-child(2) { margin-block-start: -60px; }
 @media (prefers-reduced-motion: no-preference) {
@@ -75,10 +70,9 @@
             mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
   }
   .wall-plane {
-    inset-inline-start: 50%;
-    grid-template-columns: repeat(3, clamp(150px, 34vw, 280px));
+    inset-inline: 14px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px;
-    transform: translateX(-50%) rotateX(16deg) rotateZ(7deg);
   }
   .wall-col { gap: 14px; }
   .asset-copy { max-width: 640px; }
@@ -199,136 +193,117 @@
 }
 .offer .btn-row { margin-top: 8px; }
 
-/* The page is a flat plane in space with its sections as separate pieces over
-   it, so the same markup can lie on the table, come apart, and stand up.
+/* The hero's browser window, with the plan of a page in it. Each section of
+   the design settles onto the plan in turn until the homepage is finished.
    At rest, and without motion, it is the finished page. */
 .assembly {
-  --page-w: clamp(230px, 28vw, 390px);
-  display: grid;
-  place-items: center;
-  min-block-size: calc(var(--page-w) * 1.2);
-  perspective: 1700px;
+  position: relative;
+  justify-self: center;
+  inline-size: min(100%, clamp(280px, 33vw, 440px));
 }
 .assembly-page {
   position: relative;
-  inline-size: var(--page-w);
   aspect-ratio: 1000 / 1108;
-  transform-style: preserve-3d;
-  transform: rotateX(8deg) rotateY(-18deg) rotateZ(2deg) scale(1);
+  overflow: hidden;
 }
 .assembly-plan {
   position: absolute;
   inset: 0;
   inline-size: 100%;
   block-size: 100%;
-  border-radius: 4px;
-  box-shadow: 0 34px 60px -16px rgba(20, 40, 80, .42);
   fill: none;
-  stroke: #7fa8d6;
-  stroke-width: 4;
-  stroke-dasharray: 14 10;
+  stroke: #9dbcdf;
+  stroke-width: 3;
+  stroke-dasharray: 12 9;
 }
-.assembly-plan .plan-fill { fill: #f1f7fe; stroke: var(--blue); stroke-width: 6; stroke-dasharray: none; }
+.assembly-plan .plan-fill { fill: #f5f9fe; stroke: none; }
 
 .piece {
-  --up: calc(var(--page-w) * .32);  /* how high it hangs before it drops */
-  --z: 1px;  /* where it comes to rest over the plan */
   position: absolute;
   inset-inline-start: 0;
   inline-size: 100%;
   block-size: auto;
-  border-radius: 2px;
-  transform: translateZ(var(--z));
-  backface-visibility: hidden;
 }
 /* each where it stands on the page: its top over 1108, its left over 1000 */
-.piece--header { inset-block-start: 0; --up: calc(var(--page-w) * .4); }
-.piece--hero { inset-block-start: 10.018%; --up: calc(var(--page-w) * .37); }
-.piece--perks { inset-block-start: 37.455%; --up: calc(var(--page-w) * .34); }
-.piece--pickup { inset-block-start: 55.505%; --up: calc(var(--page-w) * .31); }
-.piece--same-day { inset-block-start: 77.708%; --up: calc(var(--page-w) * .28); }
+.piece--header { inset-block-start: 0; }
+.piece--hero { inset-block-start: 10.018%; }
+.piece--perks { inset-block-start: 37.455%; }
+.piece--pickup { inset-block-start: 55.505%; }
+.piece--same-day { inset-block-start: 77.708%; }
 .piece--pickup-card,
-.piece--same-day-card { --z: 14px; inline-size: 29.4%; box-shadow: 0 8px 18px rgba(20, 40, 80, .28); }
-.piece--pickup-card { inset-block-start: 57.942%; inset-inline-start: 21.8%; --up: calc(var(--page-w) * .44); }
-.piece--same-day-card { inset-block-start: 80.144%; inset-inline-start: 48.7%; --up: calc(var(--page-w) * .42); }
+.piece--same-day-card { inline-size: 29.4%; }
+.piece--pickup-card { inset-block-start: 57.942%; inset-inline-start: 21.8%; }
+.piece--same-day-card { inset-block-start: 80.144%; inset-inline-start: 48.7%; }
 
 .assembly-tick {
   position: absolute;
-  inset-block-start: -28px;
-  inset-inline-end: -28px;
-  inline-size: 64px;
-  block-size: 64px;
+  inset-block-start: -22px;
+  inset-inline-end: -22px;
+  inline-size: 60px;
+  block-size: 60px;
   overflow: visible;
   fill: var(--green);
   stroke: #fff;
   stroke-width: 4;
   stroke-linecap: round;
   stroke-linejoin: round;
-  filter: drop-shadow(0 6px 12px rgba(20, 40, 80, .3));
-  transform: translateZ(40px);
 }
 .assembly-tick path { fill: none; }
 
-/* One round: the pieces appear over the plan (0-12%), hang there, drop in
-   page order (22-50%), the page stands up (52-62%), is ticked, holds, and
-   lies down again as it comes apart. */
+/* One round: the plan alone, the sections in page order, the tick, a long
+   look at the finished page, and back to the plan. */
 @media (prefers-reduced-motion: no-preference) {
-  .assembly-page { animation: page-stand 11s cubic-bezier(.6, 0, .2, 1) infinite; }
-  .assembly-tick { animation: page-tick 11s var(--ease) infinite; }
-  .piece { animation: 11s cubic-bezier(.5, 0, .2, 1) infinite; }
-  .piece--header { animation-name: drop-1; }
-  .piece--hero { animation-name: drop-2; }
-  .piece--perks { animation-name: drop-3; }
-  .piece--pickup { animation-name: drop-4; }
-  .piece--same-day { animation-name: drop-5; }
-  .piece--pickup-card { animation-name: drop-6; }
-  .piece--same-day-card { animation-name: drop-7; }
+  .piece { animation: 10s var(--ease) infinite; }
+  .piece--header { animation-name: piece-1; }
+  .piece--hero { animation-name: piece-2; }
+  .piece--perks { animation-name: piece-3; }
+  .piece--pickup { animation-name: piece-4; }
+  .piece--same-day { animation-name: piece-5; }
+  .piece--pickup-card { animation-name: piece-6; }
+  .piece--same-day-card { animation-name: piece-7; }
+  .assembly-tick { animation: page-tick 10s var(--ease) infinite; }
   .assembly.is-held * { animation-play-state: paused; }
 }
-@keyframes page-stand {
-  0%, 50%, 100% { transform: rotateX(52deg) rotateY(0deg) rotateZ(-38deg) scale(.86); }
-  62%, 91%      { transform: rotateX(8deg) rotateY(-18deg) rotateZ(2deg) scale(1); }
+@keyframes piece-1 {
+  0%, 6% { opacity: 0; transform: translateY(22px); }
+  13%, 94% { opacity: 1; transform: none; }
+  98%, 100% { opacity: 0; transform: none; }
+}
+@keyframes piece-2 {
+  0%, 11% { opacity: 0; transform: translateY(22px); }
+  18%, 94% { opacity: 1; transform: none; }
+  98%, 100% { opacity: 0; transform: none; }
+}
+@keyframes piece-3 {
+  0%, 16% { opacity: 0; transform: translateY(22px); }
+  23%, 94% { opacity: 1; transform: none; }
+  98%, 100% { opacity: 0; transform: none; }
+}
+@keyframes piece-4 {
+  0%, 21% { opacity: 0; transform: translateY(22px); }
+  28%, 94% { opacity: 1; transform: none; }
+  98%, 100% { opacity: 0; transform: none; }
+}
+@keyframes piece-5 {
+  0%, 26% { opacity: 0; transform: translateY(22px); }
+  33%, 94% { opacity: 1; transform: none; }
+  98%, 100% { opacity: 0; transform: none; }
+}
+@keyframes piece-6 {
+  0%, 31% { opacity: 0; transform: translateY(22px); }
+  38%, 94% { opacity: 1; transform: none; }
+  98%, 100% { opacity: 0; transform: none; }
+}
+@keyframes piece-7 {
+  0%, 36% { opacity: 0; transform: translateY(22px); }
+  43%, 94% { opacity: 1; transform: none; }
+  98%, 100% { opacity: 0; transform: none; }
 }
 @keyframes page-tick {
-  0%, 61%   { opacity: 0; transform: translateZ(40px) scale(.2); }
-  65%       { opacity: 1; transform: translateZ(40px) scale(1.2); }
-  68%, 88%  { opacity: 1; transform: translateZ(40px) scale(1); }
-  91%, 100% { opacity: 0; transform: translateZ(40px) scale(.2); }
-}
-@keyframes drop-1 {
-  0%, 0%, 100% { opacity: 0; transform: translateZ(calc(var(--up) * 1.4)); }
-  6%, 22% { opacity: 1; transform: translateZ(var(--up)); }
-  28%, 93% { opacity: 1; transform: translateZ(var(--z)); }
-}
-@keyframes drop-2 {
-  0%, 1%, 100% { opacity: 0; transform: translateZ(calc(var(--up) * 1.4)); }
-  7%, 25.5% { opacity: 1; transform: translateZ(var(--up)); }
-  31.5%, 93% { opacity: 1; transform: translateZ(var(--z)); }
-}
-@keyframes drop-3 {
-  0%, 2%, 100% { opacity: 0; transform: translateZ(calc(var(--up) * 1.4)); }
-  8%, 29% { opacity: 1; transform: translateZ(var(--up)); }
-  35%, 93% { opacity: 1; transform: translateZ(var(--z)); }
-}
-@keyframes drop-4 {
-  0%, 3%, 100% { opacity: 0; transform: translateZ(calc(var(--up) * 1.4)); }
-  9%, 32.5% { opacity: 1; transform: translateZ(var(--up)); }
-  38.5%, 93% { opacity: 1; transform: translateZ(var(--z)); }
-}
-@keyframes drop-5 {
-  0%, 4%, 100% { opacity: 0; transform: translateZ(calc(var(--up) * 1.4)); }
-  10%, 36% { opacity: 1; transform: translateZ(var(--up)); }
-  42%, 93% { opacity: 1; transform: translateZ(var(--z)); }
-}
-@keyframes drop-6 {
-  0%, 5%, 100% { opacity: 0; transform: translateZ(calc(var(--up) * 1.4)); }
-  11%, 39.5% { opacity: 1; transform: translateZ(var(--up)); }
-  45.5%, 93% { opacity: 1; transform: translateZ(var(--z)); }
-}
-@keyframes drop-7 {
-  0%, 6%, 100% { opacity: 0; transform: translateZ(calc(var(--up) * 1.4)); }
-  12%, 43% { opacity: 1; transform: translateZ(var(--up)); }
-  49%, 93% { opacity: 1; transform: translateZ(var(--z)); }
+  0%, 45%   { opacity: 0; transform: scale(.3); }
+  49%       { opacity: 1; transform: scale(1.15); }
+  52%, 94%  { opacity: 1; transform: none; }
+  98%, 100% { opacity: 0; transform: scale(.3); }
 }
 
 /* in a narrow column the two calls stack, and take the same width */
@@ -339,7 +314,7 @@
 }
 @media (max-width: 900px) {
   .offer { grid-template-columns: minmax(0, 1fr); }
-  .assembly { --page-w: clamp(220px, 60vw, 360px); min-block-size: calc(var(--page-w) * 1.3); margin-block-start: 12px; }
+  .assembly { inline-size: min(88%, 400px); margin-block-start: 16px; }
 }
 /* "Discuss Your Project & Get Pricing" needs about 320px on one line, more than a
    phone leaves, so the label wraps and the height becomes a floor. */

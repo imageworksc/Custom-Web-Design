@@ -37,12 +37,12 @@ Abre [`index.html`](index.html) en el navegador. No hay servidor ni dependencias
 ├── app.js               # Todo el comportamiento
 ├── build.ps1            # Ensambla los tres archivos desde src/
 ├── fonts/               # Plus Jakarta Sans (subconjunto latin, variable)
-├── images/              # La captura del hero, los sitios de la pared y la homepage por capas
+├── images/              # La captura del hero, los sitios de la pared y la homepage que se arma
 ├── embeds/              # La web del cliente que se reproduce en el hero
 ├── src/
 │   ├── head.html        # <head>: meta, Open Graph, JSON-LD
 │   ├── body.html        # Marcado de la página
-│   ├── app.js           # Reveals, acordeones, la web del hero, la pared y la homepage por capas
+│   ├── app.js           # Reveals, acordeones, la web del hero, la pared y la homepage que se arma
 │   └── css/
 │       ├── 01-tokens.css   # Paleta y escalas, tomadas del home
 │       ├── 02-base.css     # Reset, tipografía, bandas, botones, utilidades
