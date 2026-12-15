@@ -163,10 +163,67 @@
     requestAnimationFrame(tick);
   }
 
+  /* ------------------------------------------------------------------
+     The wall of homepages. Each column is doubled, so that when the drift
+     has carried it up by one full run the second stands exactly where the
+     first began. It only moves while it can be seen.
+     ------------------------------------------------------------------ */
+  function setupWall() {
+    const wall = document.querySelector('.wall');
+    if (!wall || reduced.matches || !('IntersectionObserver' in window)) return;
+
+    for (const column of wall.querySelectorAll('.wall-col')) {
+      for (const page of [...column.children]) column.append(page.cloneNode());
+    }
+    wall.classList.add('is-live', 'is-held');
+
+    // The whole wall is fetched as the reader gets near it, so no page
+    // drifts into view still empty.
+    new IntersectionObserver(([entry]) => {
+      wall.classList.toggle('is-held', !entry.isIntersecting);
+      if (!entry.isIntersecting) return;
+      for (const page of wall.querySelectorAll('img[loading]')) page.loading = 'eager';
+    }, { rootMargin: '600px 0px' }).observe(wall);
+  }
+
+  /* ------------------------------------------------------------------
+     Before and after. The divider sways on its own, in the stylesheet,
+     until a pointer or the keyboard takes it; from then on it stays where
+     it is put.
+     ------------------------------------------------------------------ */
+  function setupCompare() {
+    const figure = document.querySelector('.compare');
+    if (!figure) return;
+    const stage = figure.querySelector('.compare-stage');
+    const range = figure.querySelector('.compare-range');
+
+    const place = (percent) => {
+      const cut = Math.min(Math.max(percent, 0), 100);
+      figure.classList.add('is-held');
+      stage.style.setProperty('--cut', `${cut}%`);
+      range.value = cut;
+    };
+    const follow = (event) => {
+      const box = stage.getBoundingClientRect();
+      place(((event.clientX - box.left) / box.width) * 100);
+    };
+
+    stage.addEventListener('pointerdown', (event) => {
+      stage.setPointerCapture(event.pointerId);
+      follow(event);
+    });
+    stage.addEventListener('pointermove', (event) => {
+      if (stage.hasPointerCapture(event.pointerId)) follow(event);
+    });
+    range.addEventListener('input', () => place(Number(range.value)));
+  }
+
   function init() {
     setupReveals();
     setupAccordions();
     setupShowcase();
+    setupWall();
+    setupCompare();
   }
 
   if (document.readyState === 'loading') {

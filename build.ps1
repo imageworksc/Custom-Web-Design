@@ -63,20 +63,16 @@ foreach ($token in $assets.Keys) {
 # a hash of the file for the same reason the stylesheet link does: Pages
 # caches images for ten minutes, and a redrawn image would otherwise
 # show its old self to anyone who had just been on the page.
-# The hero's client homepage is the one image.
-$bodyAssets = [ordered]@{
-    '__ASSET_HERO_SITE__' = @{ Path = 'images/montage-crown-point.webp'; Mime = 'image/webp' }
-}
-
 $body = Read-Src 'body.html'
 $bodyLinked = $body
 $bodyInline = $body
-foreach ($token in $bodyAssets.Keys) {
-    $asset = $bodyAssets[$token]
-    $hash = [Security.Cryptography.SHA1]::Create().ComputeHash([IO.File]::ReadAllBytes((Join-Path $rootDir $asset.Path)))
+$imagePaths = [regex]::Matches($body, 'src="(images/[^"]+\.webp)"') |
+    ForEach-Object { $_.Groups[1].Value } | Select-Object -Unique
+foreach ($path in $imagePaths) {
+    $hash = [Security.Cryptography.SHA1]::Create().ComputeHash([IO.File]::ReadAllBytes((Join-Path $rootDir $path)))
     $imgStamp = (($hash | ForEach-Object { $_.ToString('x2') }) -join '').Substring(0, 8)
-    $bodyLinked = $bodyLinked.Replace($token, "$($asset.Path)?v=$imgStamp")
-    $bodyInline = $bodyInline.Replace($token, "data:$($asset.Mime);base64,$(Read-B64 $asset.Path)")
+    $bodyLinked = $bodyLinked.Replace("src=`"$path`"", "src=`"${path}?v=$imgStamp`"")
+    $bodyInline = $bodyInline.Replace("src=`"$path`"", "src=`"data:image/webp;base64,$(Read-B64 $path)`"")
 }
 
 $js   = Read-Src 'app.js'
