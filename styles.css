@@ -1362,7 +1362,7 @@ a { color: inherit; }
 }
 
 /* --------------------------------------------------------------------------
-   WEBSITE EVOLUTION — the monthly cycle
+   WEBSITE EVOLUTION — launch, then an improvement a month
    -------------------------------------------------------------------------- */
 .evolve-split {
   display: grid;
@@ -1378,11 +1378,9 @@ a { color: inherit; }
   min-width: 0;
 }
 
-/* The drawing: launch is version one, as a release chart. A white panel
-   with the data as its legend, a step chart rising a step a month, the same
-   small site on each step with its change lit. One month at a time takes the
-   highlight on an eight-second round: its column tints, its site lifts, its
-   change brightens. The step line draws itself in the first time it is seen. */
+/* Launch is version one: a single line climbing from it, a dot a month. It
+   draws itself the first time it is seen, each dot arriving as the line
+   reaches it, and then stands still. */
 .evo {
   display: flex;
   flex-direction: column;
@@ -1393,50 +1391,38 @@ a { color: inherit; }
 }
 .evo svg { inline-size: 100%; max-inline-size: 560px; block-size: auto; overflow: visible; }
 .evo figcaption {
+  text-align: center;
   font-size: 15px;
   font-weight: 800;
   color: var(--green-ink);
 }
-.ev-card { transform-box: fill-box; transform-origin: 50% 100%; }
-.ev-hl { opacity: 0; }
+.evo-line { fill: none; stroke: var(--green); stroke-width: 3; stroke-linecap: round; }
+.evo-step circle { fill: var(--green); }
+.evo-step:first-of-type circle { fill: #fff; stroke: var(--green); stroke-width: 3; }
+.evo-step text {
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  text-anchor: middle;
+  fill: var(--navy);
+}
 /* on a phone the drawing is about 60% size, so its words are set larger */
 @media (max-width: 600px) {
-  .evo .ev-l { font-size: 15px; }
-  .evo .ev-m { font-size: 12.5px; }
-  .evo .ev-d { font-size: 17.5px; }
+  .evo-step text { font-size: 19px; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .ev-card { animation: ev-lift 8s var(--ease) infinite; }
-  .ev-hl { animation: ev-light 8s var(--ease) infinite; }
-  .ev-step--2 .ev-card, .ev-step--2 .ev-hl { animation-delay: 2s; }
-  .ev-step--3 .ev-card, .ev-step--3 .ev-hl { animation-delay: 4s; }
-  .ev-step--4 .ev-card, .ev-step--4 .ev-hl { animation-delay: 6s; }
-  /* the versions arrive in turn: each comes up to full as its month comes
-     round, all four hold together, then the round starts again */
-  .ev-step > g { animation: ev-in-1 8s var(--ease) infinite; }
-  .ev-step--2 > g { animation-name: ev-in-2; }
-  .ev-step--3 > g { animation-name: ev-in-3; }
-  .ev-step--4 > g { animation-name: ev-in-4; }
-  .evo:hover .ev-card, .evo:hover .ev-hl, .evo:hover .ev-step > g { animation-play-state: paused; }
-
-  [data-anim="on"] .evo .ev-grow { stroke-dasharray: 700; stroke-dashoffset: 700; }
-  [data-anim="on"] .evo.is-revealed .ev-grow { animation: ev-draw 1.6s var(--ease) .2s forwards; }
+  [data-anim="on"] .evo-line { stroke-dasharray: 100; stroke-dashoffset: 100; }
+  [data-anim="on"] .evo-step { opacity: 0; }
+  [data-anim="on"] .is-revealed .evo-line { animation: evo-draw 2.4s linear .3s forwards; }
+  [data-anim="on"] .is-revealed .evo-step { animation: evo-arrive .5s var(--ease) .2s forwards; }
+  [data-anim="on"] .is-revealed .evo-step:nth-of-type(2) { animation-delay: .8s; }
+  [data-anim="on"] .is-revealed .evo-step:nth-of-type(3) { animation-delay: 1.4s; }
+  [data-anim="on"] .is-revealed .evo-step:nth-of-type(4) { animation-delay: 2s; }
+  [data-anim="on"] .is-revealed .evo-step:nth-of-type(5) { animation-delay: 2.6s; }
 }
-/* a month's quarter of the round */
-@keyframes ev-lift {
-  0%, 25%, 100% { transform: translateY(0); }
-  6%, 19%       { transform: translateY(-6px); }
-}
-@keyframes ev-light {
-  0%, 25%, 100% { opacity: 0; }
-  6%, 19%       { opacity: 1; }
-}
-@keyframes ev-draw { to { stroke-dashoffset: 0; } }
-@keyframes ev-in-1 { 0% { opacity: .18; } 8%, 94% { opacity: 1; } 100% { opacity: .18; } }
-@keyframes ev-in-2 { 0%, 25% { opacity: .18; } 33%, 94% { opacity: 1; } 100% { opacity: .18; } }
-@keyframes ev-in-3 { 0%, 50% { opacity: .18; } 58%, 94% { opacity: 1; } 100% { opacity: .18; } }
-@keyframes ev-in-4 { 0%, 75% { opacity: .18; } 83%, 94% { opacity: 1; } 100% { opacity: .18; } }
+@keyframes evo-draw { to { stroke-dashoffset: 0; } }
+@keyframes evo-arrive { to { opacity: 1; } }
 
 @media (max-width: 900px) {
   .evolve-split { grid-template-columns: minmax(0, 1fr); }
