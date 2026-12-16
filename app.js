@@ -164,49 +164,26 @@
   }
 
   /* ------------------------------------------------------------------
-     The wall of homepages. Each column is doubled, so that when the drift
-     has carried it up by one full run the second stands exactly where the
-     first began. It only moves while it can be seen.
+     The drawings that loop, the paths to the website and the homepage
+     coming together, hold still until they are on screen.
      ------------------------------------------------------------------ */
-  function setupWall() {
-    const wall = document.querySelector('.wall');
-    if (!wall || reduced.matches || !('IntersectionObserver' in window)) return;
+  function setupLoops() {
+    if (reduced.matches || !('IntersectionObserver' in window)) return;
+    const watcher = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) target.classList.toggle('is-held', !isIntersecting);
+    }, { threshold: 0.35 });
 
-    for (const column of wall.querySelectorAll('.wall-col')) {
-      for (const page of [...column.children]) column.append(page.cloneNode());
+    for (const drawing of document.querySelectorAll('.paths, .assembly')) {
+      drawing.classList.add('is-held');
+      watcher.observe(drawing);
     }
-    wall.classList.add('is-live', 'is-held');
-
-    // The whole wall is fetched as the reader gets near it, so no page
-    // drifts into view still empty.
-    new IntersectionObserver(([entry]) => {
-      wall.classList.toggle('is-held', !entry.isIntersecting);
-      if (!entry.isIntersecting) return;
-      for (const page of wall.querySelectorAll('img[loading]')) page.loading = 'eager';
-    }, { rootMargin: '600px 0px' }).observe(wall);
-  }
-
-  /* ------------------------------------------------------------------
-     The homepage that puts itself together beside the offer. The motion is
-     in the stylesheet; it waits here until it can be seen, so the reader
-     meets it at the start.
-     ------------------------------------------------------------------ */
-  function setupAssembly() {
-    const assembly = document.querySelector('.assembly');
-    if (!assembly || reduced.matches || !('IntersectionObserver' in window)) return;
-
-    assembly.classList.add('is-held');
-    new IntersectionObserver(([entry]) => {
-      assembly.classList.toggle('is-held', !entry.isIntersecting);
-    }, { threshold: 0.35 }).observe(assembly);
   }
 
   function init() {
     setupReveals();
     setupAccordions();
     setupShowcase();
-    setupWall();
-    setupAssembly();
+    setupLoops();
   }
 
   if (document.readyState === 'loading') {
