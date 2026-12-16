@@ -203,7 +203,7 @@
 }
 .assembly-page {
   position: relative;
-  aspect-ratio: 1000 / 1108;
+  aspect-ratio: 1100 / 1140;
   overflow: hidden;
 }
 .assembly-plan {
@@ -224,16 +224,14 @@
   inline-size: 100%;
   block-size: auto;
 }
-/* each where it stands on the page: its top over 1108, its left over 1000 */
+/* each where it stands on the page, over its 1100 by 1140 */
 .piece--header { inset-block-start: 0; }
-.piece--hero { inset-block-start: 10.018%; }
-.piece--perks { inset-block-start: 37.455%; }
-.piece--pickup { inset-block-start: 55.505%; }
-.piece--same-day { inset-block-start: 77.708%; }
-.piece--pickup-card,
-.piece--same-day-card { inline-size: 29.4%; }
-.piece--pickup-card { inset-block-start: 57.942%; inset-inline-start: 21.8%; }
-.piece--same-day-card { inset-block-start: 80.144%; inset-inline-start: 48.7%; }
+.piece--intro { inset-block-start: 6.667%; inline-size: 52.545%; }
+.piece--terrain { inset-block-start: 6.667%; inset-inline-start: 52.545%; inline-size: 47.455%; }
+.piece--firm { inset-block-start: 61.404%; }
+.piece--card-affairs { inset-block-start: 81.491%; inset-inline-start: 4.000%; inline-size: 29.000%; }
+.piece--card-comms { inset-block-start: 81.491%; inset-inline-start: 35.455%; inline-size: 29.091%; }
+.piece--card-coalitions { inset-block-start: 81.491%; inset-inline-start: 67.000%; inline-size: 29.000%; }
 
 .assembly-tick {
   position: absolute;
@@ -255,12 +253,12 @@
 @media (prefers-reduced-motion: no-preference) {
   .piece { animation: 10s var(--ease) infinite; }
   .piece--header { animation-name: piece-1; }
-  .piece--hero { animation-name: piece-2; }
-  .piece--perks { animation-name: piece-3; }
-  .piece--pickup { animation-name: piece-4; }
-  .piece--same-day { animation-name: piece-5; }
-  .piece--pickup-card { animation-name: piece-6; }
-  .piece--same-day-card { animation-name: piece-7; }
+  .piece--intro { animation-name: piece-2; }
+  .piece--terrain { animation-name: piece-3; }
+  .piece--firm { animation-name: piece-4; }
+  .piece--card-affairs { animation-name: piece-5; }
+  .piece--card-comms { animation-name: piece-6; }
+  .piece--card-coalitions { animation-name: piece-7; }
   .assembly-tick { animation: page-tick 10s var(--ease) infinite; }
   .assembly.is-held * { animation-play-state: paused; }
 }
