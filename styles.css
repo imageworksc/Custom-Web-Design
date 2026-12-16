@@ -701,7 +701,8 @@ a { color: inherit; }
 .band.band--asset { padding-block: clamp(52px, 6vw, 80px); }
 .asset {
   display: grid;
-  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 560px) minmax(0, 430px);
+  justify-content: space-between;
   gap: clamp(32px, 4.5vw, 64px);
   align-items: center;
 }
@@ -730,15 +731,15 @@ a { color: inherit; }
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  padding-block-end: 34px;
-  font-size: 16px;
+  padding-block-end: 30px;
+  font-size: 15px;
   text-align: center;
 }
 .flow-icon {
   display: grid;
   place-items: center;
-  inline-size: 60px;
-  block-size: 60px;
+  inline-size: 52px;
+  block-size: 52px;
   border: 1px solid rgba(226, 238, 252, .3);
   border-radius: 50%;
   background: rgba(255, 255, 255, .1);
@@ -752,7 +753,7 @@ a { color: inherit; }
   border-radius: var(--r);
   background: #fff;
   box-shadow: 0 24px 48px -24px rgba(2, 10, 26, .6);
-  font-size: clamp(26px, 2.6vw, 34px);
+  font-size: clamp(26px, 2.4vw, 30px);
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -.02em;
@@ -776,12 +777,13 @@ a { color: inherit; }
   transform-origin: 0 50%;
 }
 .flow-to {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
   justify-content: space-between;
-  gap: 14px;
+  gap: 16px 20px;
 }
 .flow .flow-to {
-  padding: 30px 20px 26px;
+  padding: 28px 24px 26px;
   background: linear-gradient(180deg, rgba(128, 195, 74, .24), rgba(128, 195, 74, 0) 85%);
 }
 .flow-to li { display: flex; align-items: center; gap: 9px; font-size: 15px; white-space: nowrap; }
@@ -814,11 +816,9 @@ a { color: inherit; }
   0%, 72%, 100% { opacity: .6; }
   7%, 58% { opacity: 1; }
 }
-@media (max-width: 1180px) {
-  .flow-to { display: grid; grid-template-columns: repeat(2, max-content); justify-content: space-evenly; gap: 16px 20px; }
-}
 @media (max-width: 900px) {
   .asset { grid-template-columns: minmax(0, 1fr); }
+  .flow { inline-size: min(100%, 430px); margin-inline: auto; }
 }
 @media (max-width: 480px) {
   .flow-icon { inline-size: 48px; block-size: 48px; }
