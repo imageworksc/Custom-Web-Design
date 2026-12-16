@@ -164,7 +164,7 @@
   }
 
   /* ------------------------------------------------------------------
-     The drawings that loop, the paths to the website and the homepage
+     The drawings that loop, the way to the website and the homepage
      coming together, hold still until they are on screen.
      ------------------------------------------------------------------ */
   function setupLoops() {
@@ -173,7 +173,7 @@
       for (const { target, isIntersecting } of entries) target.classList.toggle('is-held', !isIntersecting);
     }, { threshold: 0.35 });
 
-    for (const drawing of document.querySelectorAll('.paths, .assembly')) {
+    for (const drawing of document.querySelectorAll('.flow, .assembly')) {
       drawing.classList.add('is-held');
       watcher.observe(drawing);
     }

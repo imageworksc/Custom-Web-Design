@@ -715,64 +715,120 @@ a { color: inherit; }
   color: #fff;
 }
 
-/* Five ways in, one website, four results. A glint runs down each way in, the
-   website answers with a ring, and the results light in turn: one six-second
-   round. Without motion everything simply stands, lit. */
-.paths { margin: 0; }
-.paths svg { inline-size: 100%; block-size: auto; overflow: visible; }
-.paths .paths-tall { display: none; }
-.paths text { font-family: inherit; font-size: 17px; font-weight: 700; fill: #fff; }
-.paths-line { fill: none; stroke: rgba(226, 238, 252, .3); stroke-width: 1.5; }
-.paths-in path {
-  fill: none;
-  stroke: var(--green);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-dasharray: 14 120;
-  stroke-dashoffset: 16;
+/* Three level rows: the ways in, the website as one solid slab, the results.
+   A soft light falls from the first row onto the slab and leaves it green.
+   In one six-second round the ways in light up, the slab's foot fills, and
+   the results follow. Without motion everything stands lit. */
+.flow ul { margin: 0; padding: 0; list-style: none; }
+.flow li { font-weight: 700; color: #fff; }
+.flow-from {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
-.paths-dot { fill: rgba(255, 255, 255, .1); stroke: rgba(226, 238, 252, .34); }
-.paths-icon { color: #fff; }
-.paths-ring { fill: rgba(255, 255, 255, .045); stroke: rgba(226, 238, 252, .16); }
-.paths-wave { fill: none; stroke: var(--green); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
-.paths-hub { fill: #fff; }
-.paths .paths-name { font-size: 20px; font-weight: 800; text-anchor: middle; fill: #143c66; }
-.paths-check { fill: var(--green); }
-.paths-tick { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.flow-from li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-block-end: 34px;
+  font-size: 16px;
+  text-align: center;
+}
+.flow-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 60px;
+  block-size: 60px;
+  border: 1px solid rgba(226, 238, 252, .3);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .1);
+}
+.flow .flow-from { background: linear-gradient(0deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, 0) 70%); }
+.flow-site {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  padding: 30px 24px 34px;
+  border-radius: var(--r);
+  background: #fff;
+  box-shadow: 0 24px 48px -24px rgba(2, 10, 26, .6);
+  font-size: clamp(26px, 2.6vw, 34px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  text-align: center;
+  color: #143c66;
+}
+.flow-site span {
+  display: block;
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--green-ink);
+}
+.flow-site::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  block-size: 6px;
+  background: var(--green);
+  transform-origin: 0 50%;
+}
+.flow-to {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+}
+.flow .flow-to {
+  padding: 30px 20px 26px;
+  background: linear-gradient(180deg, rgba(128, 195, 74, .24), rgba(128, 195, 74, 0) 85%);
+}
+.flow-to li { display: flex; align-items: center; gap: 9px; font-size: 15px; white-space: nowrap; }
+.flow-to svg { flex: none; fill: var(--green); }
+.flow-to path { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 @media (prefers-reduced-motion: no-preference) {
-  .paths-in path { animation: path-run 6s cubic-bezier(.45, 0, .3, 1) infinite; }
-  .paths-in path:nth-child(2) { animation-delay: .15s; }
-  .paths-in path:nth-child(3) { animation-delay: .3s; }
-  .paths-in path:nth-child(4) { animation-delay: .45s; }
-  .paths-in path:nth-child(5) { animation-delay: .6s; }
-  .paths-wave { animation: path-wave 6s var(--ease) 1.5s infinite; }
-  .paths-out { animation: path-light 6s var(--ease) 1.8s infinite backwards; }
-  .paths-out:nth-child(2) { animation-delay: 2.1s; }
-  .paths-out:nth-child(3) { animation-delay: 2.4s; }
-  .paths-out:nth-child(4) { animation-delay: 2.7s; }
-  .paths.is-held * { animation-play-state: paused; }
+  .flow-icon { animation: flow-in 6s var(--ease) infinite backwards; }
+  .flow-from li:nth-child(2) .flow-icon { animation-delay: .2s; }
+  .flow-from li:nth-child(3) .flow-icon { animation-delay: .4s; }
+  .flow-from li:nth-child(4) .flow-icon { animation-delay: .6s; }
+  .flow-from li:nth-child(5) .flow-icon { animation-delay: .8s; }
+  .flow-site::after { animation: flow-fill 6s cubic-bezier(.45, 0, .3, 1) .8s infinite backwards; }
+  .flow-to li { animation: flow-out 6s var(--ease) 1.7s infinite backwards; }
+  .flow-to li:nth-child(2) { animation-delay: 2s; }
+  .flow-to li:nth-child(3) { animation-delay: 2.3s; }
+  .flow-to li:nth-child(4) { animation-delay: 2.6s; }
+  .flow.is-held *,
+  .flow.is-held ::after { animation-play-state: paused; }
 }
-@keyframes path-run {
-  0% { stroke-dashoffset: 16; }
-  30%, 100% { stroke-dashoffset: -102; }
+@keyframes flow-in {
+  0%, 45%, 100% { background: rgba(255, 255, 255, .1); border-color: rgba(226, 238, 252, .3); }
+  7%, 22% { background: var(--green); border-color: var(--green); }
 }
-@keyframes path-wave {
-  0% { opacity: .9; transform: none; }
-  30%, 100% { opacity: 0; transform: scale(1.62); }
+@keyframes flow-fill {
+  0% { transform: scaleX(0); opacity: 1; }
+  26%, 80% { transform: none; opacity: 1; }
+  92%, 100% { transform: none; opacity: 0; }
 }
-@keyframes path-light {
-  0%, 60%, 100% { opacity: .62; }
-  8%, 45% { opacity: 1; }
+@keyframes flow-out {
+  0%, 72%, 100% { opacity: .6; }
+  7%, 58% { opacity: 1; }
+}
+@media (max-width: 1180px) {
+  .flow-to { display: grid; grid-template-columns: repeat(2, max-content); justify-content: space-evenly; gap: 16px 20px; }
 }
 @media (max-width: 900px) {
   .asset { grid-template-columns: minmax(0, 1fr); }
-  .paths { inline-size: min(100%, 620px); margin-inline: auto; }
 }
-@media (max-width: 600px) {
-  .paths .paths-wide { display: none; }
-  .paths .paths-tall { display: block; }
-  .paths text { font-size: 14px; }
-  .paths .paths-mid { font-size: 13px; text-anchor: middle; }
+@media (max-width: 480px) {
+  .flow-icon { inline-size: 48px; block-size: 48px; }
+  .flow-from li { gap: 9px; padding-block-end: 26px; font-size: 13px; }
+  .flow .flow-to { justify-content: space-between; padding-inline: 4px; gap: 14px 10px; }
+  .flow-to li { gap: 7px; font-size: 14px; }
+}
+@media (max-width: 360px) {
+  .flow-from li { font-size: 12px; letter-spacing: -.01em; white-space: nowrap; }
+  .flow-to li { font-size: 13px; }
 }
 
 /* The call, and beside it a quieter line pointing at the offer further down,
@@ -1392,7 +1448,8 @@ a { color: inherit; }
    -------------------------------------------------------------------------- */
 .evolve-split {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 560px) minmax(0, 390px);
+  justify-content: space-between;
   gap: clamp(32px, 4.5vw, 64px);
   align-items: center;
 }
