@@ -189,13 +189,6 @@ a { color: inherit; }
 .band--cta .lead { font-size: 18px; color: rgba(226, 238, 252, .82); }
 .band--cta .lead strong { color: #fff; }
 
-/* The line the deck sets under a heading — its .section-head > p. */
-.sub-head {
-  font-size: 18px;
-  font-weight: 600;
-  color: var(--muted);
-  max-width: var(--measure);
-}
 .band--deep .lead { color: rgba(226, 238, 252, .82); }
 
 /* --------------------------------------------------------------------------

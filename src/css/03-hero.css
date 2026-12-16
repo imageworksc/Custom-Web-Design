@@ -58,27 +58,27 @@
 
 /* green: opens top-left over the headline and runs down to the right */
 .hero-wash__g {
-  inline-size: max(1015px, 53.4vw);
+  inline-size: max(1015px, calc(53.4 * var(--vw)));
   block-size: 830px;
-  margin-left: min(-987px, -51.9vw);
+  margin-left: min(-987px, calc(-51.9 * var(--vw)));
   top: -315px;
   background: radial-gradient(closest-side ellipse at center, rgba(128, 195, 74, .24), rgba(128, 195, 74, 0) 100%);
   animation: washG 71s linear infinite;
 }
 /* brand blue: opens top-right and runs the other way */
 .hero-wash__b {
-  inline-size: max(1090px, 57.4vw);
+  inline-size: max(1090px, calc(57.4 * var(--vw)));
   block-size: 910px;
-  margin-left: min(-75px, -3.9vw);
+  margin-left: min(-75px, calc(-3.9 * var(--vw)));
   top: -295px;
   background: radial-gradient(closest-side ellipse at center, rgba(18, 102, 181, .21), rgba(18, 102, 181, 0) 100%);
   animation: washB 97s linear infinite;
 }
 /* sky: the low one, parked under the call. Slowest and widest. */
 .hero-wash__s {
-  inline-size: max(1170px, 61.6vw);
+  inline-size: max(1170px, calc(61.6 * var(--vw)));
   block-size: 860px;
-  margin-left: min(-545px, -28.7vw);
+  margin-left: min(-545px, calc(-28.7 * var(--vw)));
   top: 200px;
   background: radial-gradient(closest-side ellipse at center, rgba(46, 140, 214, .21), rgba(46, 140, 214, 0) 100%);
   animation: washS 127s linear infinite;

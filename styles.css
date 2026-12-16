@@ -61,6 +61,9 @@
   --gutter: clamp(22px, 4vw, 40px);
   --band-y: clamp(64px, 8vw, 108px);
   --measure: 66ch;
+  /* one hundredth of the screen. A plain vw grows with the zoom set below, so
+     whatever has to follow the screen past 2200px is measured in this. */
+  --vw: 1vw;
   /* how far an anchored heading stops below the top of the viewport. The page
      ships without chrome of its own, so this is breathing room, not clearance
      for a fixed bar — raise it if the host site adds a sticky header. */
@@ -83,6 +86,14 @@
 
   --ease: cubic-bezier(.16, .84, .44, 1);
 }
+
+/* Large screens: the whole layout is scaled, so it keeps its proportions on
+   QHD, 4K (3840px) and 5K (5120px) displays instead of shrinking into a narrow
+   column in the middle. Same steps as the Try Before You Buy page. */
+@media (min-width: 2200px) { :root { zoom: 1.25; --vw: calc(1vw / 1.25); } }
+@media (min-width: 2800px) { :root { zoom: 1.5; --vw: calc(1vw / 1.5); } }
+@media (min-width: 3400px) { :root { zoom: 1.85; --vw: calc(1vw / 1.85); } }
+@media (min-width: 4400px) { :root { zoom: 2.4; --vw: calc(1vw / 2.4); } }
 
 /* --------------------------------------------------------------------------
    BASE
@@ -275,13 +286,6 @@ a { color: inherit; }
 .band--cta .lead { font-size: 18px; color: rgba(226, 238, 252, .82); }
 .band--cta .lead strong { color: #fff; }
 
-/* The line the deck sets under a heading — its .section-head > p. */
-.sub-head {
-  font-size: 18px;
-  font-weight: 600;
-  color: var(--muted);
-  max-width: var(--measure);
-}
 .band--deep .lead { color: rgba(226, 238, 252, .82); }
 
 /* --------------------------------------------------------------------------
@@ -425,27 +429,27 @@ a { color: inherit; }
 
 /* green: opens top-left over the headline and runs down to the right */
 .hero-wash__g {
-  inline-size: max(1015px, 53.4vw);
+  inline-size: max(1015px, calc(53.4 * var(--vw)));
   block-size: 830px;
-  margin-left: min(-987px, -51.9vw);
+  margin-left: min(-987px, calc(-51.9 * var(--vw)));
   top: -315px;
   background: radial-gradient(closest-side ellipse at center, rgba(128, 195, 74, .24), rgba(128, 195, 74, 0) 100%);
   animation: washG 71s linear infinite;
 }
 /* brand blue: opens top-right and runs the other way */
 .hero-wash__b {
-  inline-size: max(1090px, 57.4vw);
+  inline-size: max(1090px, calc(57.4 * var(--vw)));
   block-size: 910px;
-  margin-left: min(-75px, -3.9vw);
+  margin-left: min(-75px, calc(-3.9 * var(--vw)));
   top: -295px;
   background: radial-gradient(closest-side ellipse at center, rgba(18, 102, 181, .21), rgba(18, 102, 181, 0) 100%);
   animation: washB 97s linear infinite;
 }
 /* sky: the low one, parked under the call. Slowest and widest. */
 .hero-wash__s {
-  inline-size: max(1170px, 61.6vw);
+  inline-size: max(1170px, calc(61.6 * var(--vw)));
   block-size: 860px;
-  margin-left: min(-545px, -28.7vw);
+  margin-left: min(-545px, calc(-28.7 * var(--vw)));
   top: 200px;
   background: radial-gradient(closest-side ellipse at center, rgba(46, 140, 214, .21), rgba(46, 140, 214, 0) 100%);
   animation: washS 127s linear infinite;
@@ -724,7 +728,7 @@ a { color: inherit; }
   position: absolute;
   inset: -40px 0 0;
   display: grid;
-  grid-template-columns: repeat(3, max(200px, 17vw));
+  grid-template-columns: repeat(3, max(200px, calc(17 * var(--vw))));
   gap: 22px;
 }
 .wall-col { display: grid; gap: 22px; align-content: start; }
@@ -1590,7 +1594,7 @@ a { color: inherit; }
    -------------------------------------------------------------------------- */
 .wrap.wrap--read { max-width: calc(720px + 2 * var(--gutter)); }
 .band.band--read { padding-block: clamp(52px, 6vw, 80px); }
-.wrap--read :is(.sec-title, .lead, .sub-head) { max-width: none; }
+.wrap--read :is(.sec-title, .lead) { max-width: none; }
 .wrap--read .sec-title { font-size: clamp(26px, 2.8vw, 36px); }
 
 /* --------------------------------------------------------------------------
@@ -1600,7 +1604,6 @@ a { color: inherit; }
   opacity: 0;
   transform: translateY(16px);
   transition: opacity .7s var(--ease), transform .7s var(--ease);
-  transition-delay: var(--reveal-delay, 0ms);
 }
 [data-anim="on"] .reveal.is-revealed { opacity: 1; transform: none; }
 

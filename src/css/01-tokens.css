@@ -61,6 +61,9 @@
   --gutter: clamp(22px, 4vw, 40px);
   --band-y: clamp(64px, 8vw, 108px);
   --measure: 66ch;
+  /* one hundredth of the screen. A plain vw grows with the zoom set below, so
+     whatever has to follow the screen past 2200px is measured in this. */
+  --vw: 1vw;
   /* how far an anchored heading stops below the top of the viewport. The page
      ships without chrome of its own, so this is breathing room, not clearance
      for a fixed bar — raise it if the host site adds a sticky header. */
@@ -83,3 +86,11 @@
 
   --ease: cubic-bezier(.16, .84, .44, 1);
 }
+
+/* Large screens: the whole layout is scaled, so it keeps its proportions on
+   QHD, 4K (3840px) and 5K (5120px) displays instead of shrinking into a narrow
+   column in the middle. Same steps as the Try Before You Buy page. */
+@media (min-width: 2200px) { :root { zoom: 1.25; --vw: calc(1vw / 1.25); } }
+@media (min-width: 2800px) { :root { zoom: 1.5; --vw: calc(1vw / 1.5); } }
+@media (min-width: 3400px) { :root { zoom: 1.85; --vw: calc(1vw / 1.85); } }
+@media (min-width: 4400px) { :root { zoom: 2.4; --vw: calc(1vw / 2.4); } }
