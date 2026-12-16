@@ -109,7 +109,7 @@
 }
 </script>
 
-<link rel="stylesheet" href="styles.css?v=157f6387">
+<link rel="stylesheet" href="styles.css?v=e2661fee">
 <script src="app.js?v=72860623"></script>
 </head>
 <body>
@@ -127,6 +127,18 @@
     <symbol id="i-sparkle" viewBox="0 0 24 24">
       <path d="M9 3l1.2 4.8c.2.9.9 1.6 1.8 1.8L16.5 11 12 12.4c-.9.2-1.6.9-1.8 1.8L9 19l-1.2-4.8c-.2-.9-.9-1.6-1.8-1.8L1.5 11 6 9.6c.9-.2 1.6-.9 1.8-1.8L9 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
       <path d="M18 2l.7 2.3c.1.4.4.7.8.8L22 6l-2.5.9c-.4.1-.7.4-.8.8L18 10l-.7-2.3c-.1-.4-.4-.7-.8-.8L14 6l2.5-.9c.4-.1.7-.4.8-.8L18 2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></g>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s6.5-5.6 6.5-11a6.5 6.5 0 0 0-13 0c0 5.4 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.4"/></g>
+    </symbol>
+    <symbol id="i-ads" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3.5l7.5 4V6l-7.5 4z"/><path d="M18.5 9.5a4 4 0 0 1 0 5M8 14.5l1.2 4.5"/></g>
+    </symbol>
+    <symbol id="i-people" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M15.5 5.7a3.2 3.2 0 0 1 0 5.6M17.5 14c2.1.7 3.5 2.5 3.5 5"/></g>
     </symbol>
     <symbol id="i-page" viewBox="0 0 24 24">
       <path d="M14 3H6.5A1.5 1.5 0 005 4.5v15A1.5 1.5 0 006.5 21h11a1.5 1.5 0 001.5-1.5V8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
@@ -189,8 +201,8 @@
   </section>
 
   <!-- 2 · WHY YOUR WEBSITE DESIGN MATTERS ---------------------------------- -->
-  <!-- The argument on the left; on the right the five ways it names that
-       people find a business, every one of them leading to the website. -->
+  <!-- The argument on the left; on the right the same argument drawn, from
+       how people find a business to why they choose it. -->
   <section class="band band--deep band--asset" aria-labelledby="asset-title">
     <div class="wrap asset">
       <div class="asset-copy stack">
@@ -202,23 +214,60 @@
           <p class="cta-aside">Or see what we'd design for you first, <a href="#tbyb">Try Before You Buy<svg class="icon" width="15" height="15" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
         </div>
       </div>
-      <figure class="paths reveal" role="img" aria-label="Google, Maps, AI search, ads and referrals all lead to your website">
-        <svg viewBox="20 0 540 360" aria-hidden="true">
-          <path class="paths-line" d="M142 30C262 30 282 180 388 180M142 105C262 105 282 180 388 180M142 180H388M142 255C262 255 282 180 388 180M142 330C262 330 282 180 388 180"/>
-          <path class="paths-pulse" pathLength="100" d="M142 30C262 30 282 180 388 180"/>
-          <path class="paths-pulse" pathLength="100" d="M142 105C262 105 282 180 388 180"/>
-          <path class="paths-pulse" pathLength="100" d="M142 180H388"/>
-          <path class="paths-pulse" pathLength="100" d="M142 255C262 255 282 180 388 180"/>
-          <path class="paths-pulse" pathLength="100" d="M142 330C262 330 282 180 388 180"/>
-          <g class="paths-from">
-            <text x="126" y="37">Google</text>
-            <text x="126" y="112">Maps</text>
-            <text x="126" y="187">AI search</text>
-            <text x="126" y="262">Ads</text>
-            <text x="126" y="337">Referrals</text>
+      <!-- Five ways in, the website at the centre, and the four things the copy
+           asks of it on the way out. Drawn across for wide screens, down for phones. -->
+      <figure class="paths reveal" role="img" aria-label="Google, Maps, AI search, ads and referrals all lead to your website, which gets you found, makes an impression, builds trust and gets you chosen">
+        <svg class="paths-wide" viewBox="0 10 660 420" aria-hidden="true">
+          <path class="paths-line" d="M152 44C212 44 223.4 155.4 285.4 176.9M152 132C212 132 210.5 185.2 272.5 196.8M152 220C212 220 206 220 268 220M152 308C212 308 210.5 254.8 272.5 243.2M152 396C212 396 223.4 284.6 285.4 263.1M380.2 183.6C430.2 165.3 424 76 470 76M390.6 207.1C440.6 200.7 424 172 470 172M390.6 232.9C440.6 239.3 424 268 470 268M380.2 256.4C430.2 274.7 424 364 470 364"/>
+          <g class="paths-in">
+            <path pathLength="100" d="M152 44C212 44 223.4 155.4 285.4 176.9"/>
+            <path pathLength="100" d="M152 132C212 132 210.5 185.2 272.5 196.8"/>
+            <path pathLength="100" d="M152 220C212 220 206 220 268 220"/>
+            <path pathLength="100" d="M152 308C212 308 210.5 254.8 272.5 243.2"/>
+            <path pathLength="100" d="M152 396C212 396 223.4 284.6 285.4 263.1"/>
           </g>
-          <rect class="paths-site" x="388" y="148" width="168" height="64" rx="8"/>
-          <text class="paths-to" x="472" y="188">Your website</text>
+          <circle class="paths-ring" cx="330" cy="220" r="100"/><circle class="paths-ring" cx="330" cy="220" r="80"/>
+          <circle class="paths-wave" cx="330" cy="220" r="62"/><circle class="paths-hub" cx="330" cy="220" r="62"/>
+          <text class="paths-name" x="330" y="217">Your<tspan x="330" dy="23">website</tspan></text>
+          <g class="paths-from">
+            <circle class="paths-dot" cx="24" cy="44" r="22"/><use class="paths-icon" href="#i-search" x="13" y="33" width="22" height="22"/><text x="58" y="50">Google</text>
+            <circle class="paths-dot" cx="24" cy="132" r="22"/><use class="paths-icon" href="#i-pin" x="13" y="121" width="22" height="22"/><text x="58" y="138">Maps</text>
+            <circle class="paths-dot" cx="24" cy="220" r="22"/><use class="paths-icon" href="#i-sparkle" x="13" y="209" width="22" height="22"/><text x="58" y="226">AI search</text>
+            <circle class="paths-dot" cx="24" cy="308" r="22"/><use class="paths-icon" href="#i-ads" x="13" y="297" width="22" height="22"/><text x="58" y="314">Ads</text>
+            <circle class="paths-dot" cx="24" cy="396" r="22"/><use class="paths-icon" href="#i-people" x="13" y="385" width="22" height="22"/><text x="58" y="402">Referrals</text>
+          </g>
+          <g class="paths-to">
+            <g class="paths-out"><circle class="paths-check" cx="486" cy="76" r="11"/><path class="paths-tick" d="M481.5 76.3l3.2 3.2 6-6.5"/><text x="507" y="82">Get found</text></g>
+            <g class="paths-out"><circle class="paths-check" cx="486" cy="172" r="11"/><path class="paths-tick" d="M481.5 172.3l3.2 3.2 6-6.5"/><text x="507" y="178">Make an impression</text></g>
+            <g class="paths-out"><circle class="paths-check" cx="486" cy="268" r="11"/><path class="paths-tick" d="M481.5 268.3l3.2 3.2 6-6.5"/><text x="507" y="274">Build trust</text></g>
+            <g class="paths-out"><circle class="paths-check" cx="486" cy="364" r="11"/><path class="paths-tick" d="M481.5 364.3l3.2 3.2 6-6.5"/><text x="507" y="370">Get chosen</text></g>
+          </g>
+        </svg>
+        <svg class="paths-tall" viewBox="0 0 360 412" aria-hidden="true">
+          <path class="paths-line" d="M34 84C34 128 121.7 148.5 141.2 190.5M107 84C107 128 148.4 136.3 158.9 178.3M180 84C180 128 180 132 180 174M253 84C253 128 211.6 136.3 201.1 178.3M326 84C326 128 238.3 148.5 218.8 190.5M180 282V330"/>
+          <g class="paths-in">
+            <path pathLength="100" d="M34 84C34 128 121.7 148.5 141.2 190.5"/>
+            <path pathLength="100" d="M107 84C107 128 148.4 136.3 158.9 178.3"/>
+            <path pathLength="100" d="M180 84C180 128 180 132 180 174"/>
+            <path pathLength="100" d="M253 84C253 128 211.6 136.3 201.1 178.3"/>
+            <path pathLength="100" d="M326 84C326 128 238.3 148.5 218.8 190.5"/>
+          </g>
+          <circle class="paths-ring" cx="180" cy="228" r="92"/><circle class="paths-ring" cx="180" cy="228" r="72"/>
+          <circle class="paths-wave" cx="180" cy="228" r="54"/><circle class="paths-hub" cx="180" cy="228" r="54"/>
+          <text class="paths-name" x="180" y="225">Your<tspan x="180" dy="23">website</tspan></text>
+          <g class="paths-from">
+            <circle class="paths-dot" cx="34" cy="28" r="22"/><use class="paths-icon" href="#i-search" x="23" y="17" width="22" height="22"/><text class="paths-mid" x="34" y="70">Google</text>
+            <circle class="paths-dot" cx="107" cy="28" r="22"/><use class="paths-icon" href="#i-pin" x="96" y="17" width="22" height="22"/><text class="paths-mid" x="107" y="70">Maps</text>
+            <circle class="paths-dot" cx="180" cy="28" r="22"/><use class="paths-icon" href="#i-sparkle" x="169" y="17" width="22" height="22"/><text class="paths-mid" x="180" y="70">AI search</text>
+            <circle class="paths-dot" cx="253" cy="28" r="22"/><use class="paths-icon" href="#i-ads" x="242" y="17" width="22" height="22"/><text class="paths-mid" x="253" y="70">Ads</text>
+            <circle class="paths-dot" cx="326" cy="28" r="22"/><use class="paths-icon" href="#i-people" x="315" y="17" width="22" height="22"/><text class="paths-mid" x="326" y="70">Referrals</text>
+          </g>
+          <g class="paths-to">
+            <g class="paths-out"><circle class="paths-check" cx="18" cy="356" r="11"/><path class="paths-tick" d="M13.5 356.3l3.2 3.2 6-6.5"/><text x="37" y="361">Get found</text></g>
+            <g class="paths-out"><circle class="paths-check" cx="18" cy="396" r="11"/><path class="paths-tick" d="M13.5 396.3l3.2 3.2 6-6.5"/><text x="37" y="401">Make an impression</text></g>
+            <g class="paths-out"><circle class="paths-check" cx="200" cy="356" r="11"/><path class="paths-tick" d="M195.5 356.3l3.2 3.2 6-6.5"/><text x="219" y="361">Build trust</text></g>
+            <g class="paths-out"><circle class="paths-check" cx="200" cy="396" r="11"/><path class="paths-tick" d="M195.5 396.3l3.2 3.2 6-6.5"/><text x="219" y="401">Get chosen</text></g>
+          </g>
         </svg>
       </figure>
     </div>
@@ -557,7 +606,7 @@
 
   <!-- 8 · WEBSITE EVOLUTION ------------------------------------------------- -->
   <section class="band" aria-labelledby="evolve-title">
-    <!-- The copy holds the left; the line climbs on the right. -->
+    <!-- The copy holds the left; the months are listed on the right. -->
     <div class="wrap evolve-split">
       <div class="evolve-copy reveal">
         <h2 class="sec-title sec-title--wide" id="evolve-title">Website Evolution: <em>Launch Is Version One.</em></h2>
@@ -567,18 +616,17 @@
           <a class="btn btn--outline" href="https://www.imageworkscreative.com/lets-grow-your-brand">Discuss Your Project &amp; Get Pricing</a>
         </div>
       </div>
-      <!-- One line that climbs from launch, a dot for each month and what it improved. -->
-      <figure class="evo reveal" role="img" aria-label="A line climbs from launch, version one, through four monthly improvements: refine the homepage, rework a subpage, add a new page, rethink the menu">
-        <svg viewBox="0 50 560 276" aria-hidden="true">
-          <path class="evo-line" pathLength="100" d="M60 250C78 244 133 225 170 212C207 199 243 185 280 170C317 155 353 140 390 124C427 108 482 82 500 74"/>
-          <g class="evo-step"><circle cx="60" cy="250" r="9"/><text x="60" y="292">Launch<tspan x="60" dy="21">Version one</tspan></text></g>
-          <g class="evo-step"><circle cx="170" cy="212" r="9"/><text x="170" y="254">Refine the<tspan x="170" dy="21">homepage</tspan></text></g>
-          <g class="evo-step"><circle cx="280" cy="170" r="9"/><text x="280" y="212">Rework a<tspan x="280" dy="21">subpage</tspan></text></g>
-          <g class="evo-step"><circle cx="390" cy="124" r="9"/><text x="390" y="166">Add a<tspan x="390" dy="21">new page</tspan></text></g>
-          <g class="evo-step"><circle cx="500" cy="74" r="9"/><text x="500" y="116">Rethink<tspan x="500" dy="21">the menu</tspan></text></g>
-        </svg>
-        <figcaption>Every month, one focused improvement.</figcaption>
-      </figure>
+      <!-- The months as a plain list, no cards: when, and the one thing improved. -->
+      <div class="evo reveal">
+        <ol class="evo-list">
+          <li><span class="evo-when">Launch</span>Version one</li>
+          <li><span class="evo-when">Month 1</span>Refine the homepage</li>
+          <li><span class="evo-when">Month 2</span>Rework a subpage</li>
+          <li><span class="evo-when">Month 3</span>Add a new page</li>
+          <li><span class="evo-when">Month 4</span>Rethink the menu</li>
+        </ol>
+        <p class="evo-note">Every month, one focused improvement.</p>
+      </div>
     </div>
   </section>
 
