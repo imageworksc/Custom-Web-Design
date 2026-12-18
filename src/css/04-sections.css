@@ -50,40 +50,41 @@
 /* white cards on a soft shadow, as in the brand's other pages: no outlines */
 .vd-card, .vd-out rect, .cr-window {
   fill: #fff;
-  filter: drop-shadow(0 1px 2px rgba(20, 40, 80, .08)) drop-shadow(0 10px 16px rgba(20, 40, 80, .12));
+  filter: drop-shadow(0 1px 2px rgba(20, 40, 80, .05)) drop-shadow(0 14px 24px rgba(20, 40, 80, .09));
 }
-.vd-track { stroke: #e6ecf3; stroke-width: 5; }
-.vd-time { stroke: var(--green); stroke-width: 5; stroke-linecap: butt; stroke-dasharray: 100; }
-.vd-hand { stroke: var(--navy); stroke-width: 2; transform-origin: 429px 51px; }
-.vd-way { stroke: #cbd8e6; }
+.vd-track { stroke: #edf2f7; stroke-width: 4; }
+.vd-time { stroke: var(--green); stroke-width: 4; stroke-linecap: butt; stroke-dasharray: 100; }
+.vd-hand { stroke: var(--navy); transform-origin: 429px 51px; }
+.vd-way { stroke: #d6e0eb; }
 .vd-run { stroke-width: 2; stroke-dasharray: 100; }
-.vd-run--leave { stroke: var(--navy); opacity: 0; }
+.vd-run--leave { stroke: #9fb4ca; opacity: 0; }
 .vd-run--engage { stroke: var(--green); }
 .vd-out circle { fill: var(--tint-blue); }
 .vd-out path { stroke: var(--blue); stroke-width: 1.75; }
 .vd-out text { font-size: 17px; font-weight: 700; text-anchor: middle; fill: var(--navy); }
-.vd-out--left rect { fill: var(--navy); }
+.vd-out--left rect { fill: #dde5ef; }
+.vd-out--left circle { fill: #fff; }
 .vd-out--won rect { fill: var(--green); }
-.vd-out:is(.vd-out--left, .vd-out--won) circle { fill: rgba(255, 255, 255, .2); }
-.vd-out:is(.vd-out--left, .vd-out--won) path { stroke: #fff; }
-.vd-out:is(.vd-out--left, .vd-out--won) text { fill: #fff; }
+.vd-out--won circle { fill: rgba(255, 255, 255, .2); }
+.vd-out--won path { stroke: #fff; }
+.vd-out--won text { fill: #fff; }
 .vd-out--left { opacity: 0; }
 .vd-out--left, .vd-out--won { transform-box: fill-box; transform-origin: center; }
 .vd-visitor { fill: var(--navy); stroke: #fff; stroke-width: 2; transform: translate(379px, 398px); }
 
-/* Twelve seconds, two visits of the same length. Every part runs on that one
+/* Eight seconds, two visits of the same length. Every part runs on that one
    clock, so the percentages below line up from rule to rule: the clock turns
    over 6-28% and 56-78%, the visitor walks out right after it, and the page is
    redesigned between the two, at 42-50%. */
 @media (prefers-reduced-motion: no-preference) {
-  .vd-custom { animation: vd-redesign 12s var(--ease) infinite; }
-  .vd-time { animation: vd-time 12s linear infinite; }
-  .vd-hand { animation: vd-hand 12s linear infinite; }
-  .vd-visitor { animation: vd-visit 12s linear infinite; }
-  .vd-run--leave { animation: vd-run-leave 12s linear infinite; }
-  .vd-run--engage { animation: vd-run-engage 12s linear infinite; }
-  .vd-out--left { animation: vd-left 12s var(--ease) infinite; }
-  .vd-out--won { animation: vd-won 12s var(--ease) infinite; }
+  .vd-custom { animation: vd-redesign 8s var(--ease) infinite; }
+  .vd-time { animation: vd-time 8s linear infinite; }
+  .vd-hand { animation: vd-hand 8s linear infinite; }
+  .vd-visitor { animation: vd-visit 8s linear infinite; }
+  .vd-run--leave { animation: vd-run-leave 8s linear infinite; }
+  .vd-run--engage { animation: vd-run-engage 8s linear infinite; }
+  .vd-out--left { animation: vd-left 8s var(--ease) infinite; }
+  .vd-out--won { animation: vd-won 8s var(--ease) infinite; }
 }
 @keyframes vd-redesign {
   0%, 42% { clip-path: inset(0 100% 0 0); }
@@ -102,8 +103,8 @@
 }
 @keyframes vd-visit {
   0% { opacity: 0; transform: translate(330px, 250px); }
-  4% { opacity: 1; transform: translate(300px, 232px); }
-  14% { transform: translate(196px, 130px); }
+  4% { opacity: 1; transform: translate(300px, 232px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  14% { transform: translate(196px, 130px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
   22% { transform: translate(240px, 222px); }
   29% { transform: translate(220px, 290px); }
   31% { transform: translate(220px, 318px); }
@@ -113,8 +114,8 @@
   39%, 43% { opacity: 1; transform: translate(172px, 398px); }
   46% { opacity: 0; transform: translate(172px, 398px); }
   46.01%, 50% { opacity: 0; transform: translate(330px, 250px); }
-  54% { opacity: 1; transform: translate(300px, 232px); }
-  64% { transform: translate(120px, 138px); }
+  54% { opacity: 1; transform: translate(300px, 232px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  64% { transform: translate(120px, 138px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
   72% { transform: translate(98px, 186px); }
   79% { transform: translate(220px, 290px); }
   81% { transform: translate(220px, 318px); }
@@ -136,13 +137,13 @@
 }
 @keyframes vd-left {
   0%, 37% { opacity: 0; transform: none; }
-  39% { opacity: 1; transform: scale(1.05); }
+  39% { opacity: 1; transform: scale(1.03); }
   42%, 43% { opacity: 1; transform: none; }
   47%, 100% { opacity: 0; transform: none; }
 }
 @keyframes vd-won {
   0%, 87% { opacity: 0; transform: none; }
-  89% { opacity: 1; transform: scale(1.07); }
+  89% { opacity: 1; transform: scale(1.04); }
   92%, 97% { opacity: 1; transform: none; }
   100% { opacity: 0; transform: none; }
 }
