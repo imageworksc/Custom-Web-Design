@@ -363,6 +363,10 @@
   line-height: 1.3;
   color: #fff;
 }
+@media (max-width: 600px) {
+  .assembly-stages { grid-template-columns: 1fr 1fr auto; }
+  .assembly-stages li { font-size: 13px; white-space: nowrap; }
+}
 .assembly-stages li::before {
   content: '';
   display: block;

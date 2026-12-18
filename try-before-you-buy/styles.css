@@ -815,10 +815,11 @@ button.sf-menu__link::after {
   border-radius: 1px;
   background: #b9cbe0;
   transition: opacity .45s var(--sf-ease), background-color .45s var(--sf-ease);
+  opacity: .22;
 }
 
 .cv-box, .cv-btn, .cv-cta {
-  border: 1.5px dashed transparent;
+  border: 1.5px dashed #e6edf5;
   transition: border-color .45s var(--sf-ease), background-color .45s var(--sf-ease);
 }
 
@@ -943,6 +944,7 @@ button.sf-menu__link::after {
   border-radius: var(--sf-r);
   box-shadow: var(--sf-shadow-card);
   overflow: hidden;
+  transition: box-shadow .4s var(--sf-ease);
 }
 
 .cv-chrome {
@@ -965,6 +967,8 @@ button.sf-menu__link::after {
   isolation: isolate;
   padding-block: clamp(48px, 5.5vw, 84px) clamp(48px, 5vw, 72px);
   background: #fff;
+  overflow: visible;
+  z-index: 2;
 }
 
 .tb-hero__grid {
@@ -1060,57 +1064,66 @@ button.sf-menu__link::after {
 .tb-cta--step { margin-top: 40px; }
 .tb-proof__cta { margin-top: 28px; }
 
-/* ---------- qualify tooltip ---------- */
-.tb-tip { position: relative; display: inline-block; }
+/* ---------- qualify pop-up: a note in the line, opening below it ---------- */
+.tb-tip { position: relative; z-index: 60; display: inline-block; }
 
+/* a note, not a call: no weight, no rule under it */
 .tb-tip__trigger {
-  font: inherit;
-  background: none;
-  border: 0;
-  padding: 0;
-  margin: 0;
-  cursor: help;
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
   line-height: 1.3;
+  color: inherit;
+  cursor: help;
 }
 
+.tb-tip__trigger:hover, .tb-tip__trigger:focus-visible { color: var(--sf-navy); }
+
 .tb-tip__trigger svg {
+  flex: none;
   width: 14px;
   height: 14px;
   color: var(--sf-blue);
-  flex: none;
 }
 
 .tb-tip__pop {
   position: absolute;
+  top: calc(100% + 14px);
   left: 0;
   z-index: 40;
-  background: #fff;
-  color: var(--sf-body);
-  text-align: left;
+  width: min(360px, calc(100vw - 32px));
+  border: 1px solid var(--sf-border);
   border-radius: var(--sf-r);
+  background: #fff;
+  box-shadow: 0 22px 48px rgba(6,20,44,.2), 0 2px 6px rgba(6,20,44,.06);
+  font-size: 15px;
+  line-height: 1.55;
+  text-align: left;
+  color: var(--sf-body);
   opacity: 0;
   visibility: hidden;
+  transform: translateY(-6px);
   transition: opacity .18s var(--sf-ease), transform .18s var(--sf-ease), visibility .18s;
 }
 
+/* the pointer: a square on its corner, two sides ruled */
 .tb-tip__pop::after {
   content: "";
   position: absolute;
-  border-top-color: #fff;
-}
-
-.tb-tip__pop::before {
-  content: "";
-  position: absolute;
-  top: calc(100% + 1px);
-  left: 21px;
-  width: 0;
-  height: 0;
-  border: 9px solid transparent;
-  border-top-color: var(--sf-border);
+  top: -7px;
+  left: 22px;
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-left: 1px solid var(--sf-border);
+  border-top: 1px solid var(--sf-border);
+  background: #fff;
+  transform: rotate(45deg);
 }
 
 .tb-tip:hover .tb-tip__pop,
@@ -1121,24 +1134,51 @@ button.sf-menu__link::after {
   transform: translateY(0);
 }
 
-.tb-tip__pop b {
-  display: block;
-  font-size: 16px;
-  font-weight: 800;
-  color: var(--sf-navy);
-  margin-bottom: 8px;
+.tb-tip__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid var(--sf-border-soft);
 }
 
-.tb-tip__pop span {
-  display: block;
-  font-size: 15px;
-  line-height: 1.55;
+.tb-tip__head b { font-size: 16px; font-weight: 800; color: var(--sf-navy); }
+
+.tb-tip__ic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--tb-green-tint);
+  color: var(--sf-green-ink);
 }
 
-.tb-tip__pop span + span { margin-top: 8px; }
+.tb-tip__ic svg { width: 16px; height: 16px; }
 
+.tb-tip__item {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 10px;
+  padding: 12px 18px 0;
+}
+
+.tb-tip__item:last-child { padding-bottom: 16px; }
+
+.tb-tip__item > svg {
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  color: var(--sf-green-ink);
+}
+
+/* on a phone it opens from the note's own left edge, so it can't run off the screen */
 @media (max-width: 600px) {
-  .tb-tip__pop { left: 0; }
+  .tb-note-sm { position: relative; }
+  .tb-tip { position: static; }
+  .tb-tip__pop { width: min(360px, 100%); }
+  .tb-tip__pop::after { display: none; }
 }
 
 /* ---------- see what's possible ---------- */
@@ -1167,7 +1207,7 @@ button.sf-menu__link::after {
 }
 
 .tb-ba__split { display: grid; grid-template-columns: 1fr 1fr; }
-.tb-ba__pane--before { background: var(--tb-tint); }
+.tb-ba__pane--before { background: var(--tb-tint); border-right: 2px solid var(--sf-green); }
 .tb-ba__pane--after { background: var(--tb-green-tint); }
 
 .tb-ba__flag {
@@ -1181,6 +1221,10 @@ button.sf-menu__link::after {
   background: #fff;
   padding: 5px 12px;
   border-radius: var(--sf-r);
+  z-index: 1;
+  top: auto;
+  bottom: 16px;
+  box-shadow: 0 2px 8px rgba(20,40,80,.2);
 }
 
 /* ---------- process + build canvas ---------- */
@@ -1369,6 +1413,7 @@ button.sf-menu__link::after {
   display: grid;
   grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
   gap: clamp(32px, 5vw, 72px);
+  align-items: center;
 }
 
 .tb-apply .tb-title { color: #fff; }
@@ -1403,12 +1448,15 @@ button.sf-menu__link::after {
   color: var(--sf-body);
   border-radius: var(--sf-r);
   box-shadow: 0 24px 56px rgba(6,20,44,.34);
+  padding: clamp(20px, 2.4vw, 30px);
 }
 
 .tb-form h3 {
   font-weight: 800;
   color: var(--sf-navy);
   letter-spacing: -.3px;
+  font-size: 20px;
+  margin-bottom: 16px;
 }
 
 .tb-row {
@@ -1421,6 +1469,8 @@ button.sf-menu__link::after {
   display: block;
   font-weight: 700;
   color: var(--sf-navy);
+  font-size: 15px;
+  margin-bottom: 5px;
 }
 
 .tb-field .opt { font-weight: 500; color: var(--sf-muted); }
@@ -1433,9 +1483,12 @@ button.sf-menu__link::after {
   border: 1.5px solid var(--sf-border-hover);
   border-radius: var(--sf-r);
   transition: border-color .2s, box-shadow .2s;
+  min-height: 44px;
+  padding: 9px 12px;
+  font-size: 16px;
 }
 
-.tb-field textarea { resize: vertical; }
+.tb-field textarea { resize: vertical; min-height: 72px; }
 .tb-field input:hover, .tb-field textarea:hover { border-color: var(--sf-blue); }
 
 .tb-field input:focus, .tb-field textarea:focus {
@@ -1455,8 +1508,16 @@ button.sf-menu__link::after {
 }
 
 .tb-field.bad .tb-err { display: block; }
-.tb-form .sf-btn { width: 100%; }
-.tb-fine { color: var(--sf-muted); }
+.tb-form .sf-btn {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 4px;
+}
+.tb-fine {
+  color: var(--sf-muted);
+  margin-top: 10px;
+  font-size: 14px;
+}
 
 .tb-sent {
   display: none;
@@ -1799,15 +1860,8 @@ button.sf-menu__link::after {
 }
 
 /* the build canvas never sits empty: before step 2 it shows as a faint sketch */
-.cv-bar { opacity: .22; }
 .cv-bar:not(.cv-h1) { background: #d3dde9; }
 .ge3 .cv-bar:not(.cv-h1) { background: #b9cbe0; }
-
-.cv-box, .cv-btn, .cv-cta {
-  border-color: #e6edf5;
-}
-
-.cv-frame { transition: box-shadow .4s var(--sf-ease); }
 
 .ge5 .cv-frame, .ge5.cv-frame {
   box-shadow: 0 1px 3px rgba(20,40,80,.08), 0 22px 48px rgba(20,40,80,.16);
@@ -1975,21 +2029,7 @@ button.sf-menu__link::after {
 
 /* ---------- apply: a slimmer band and form ---------- */
 .tb-apply.tb-band { padding-block: clamp(52px, 5.5vw, 76px); }
-.tb-apply__grid { align-items: center; }
-.tb-form { padding: clamp(20px, 2.4vw, 30px); }
-.tb-form h3 { font-size: 20px; margin-bottom: 16px; }
 .tb-field { margin-bottom: 12px; }
-.tb-field label { font-size: 15px; margin-bottom: 5px; }
-
-.tb-field input, .tb-field textarea {
-  min-height: 44px;
-  padding: 9px 12px;
-  font-size: 16px;
-}
-
-.tb-field textarea { min-height: 72px; }
-.tb-form .sf-btn { min-height: 48px; margin-top: 4px; }
-.tb-fine { margin-top: 10px; font-size: 14px; }
 
 /* ---------- before and after: the real homepages ---------- */
 .tb-ba__pane {
@@ -1999,21 +2039,14 @@ button.sf-menu__link::after {
   margin: 0;
   place-items: initial;
   overflow: hidden;
+  position: relative;
+  aspect-ratio: 720 / 500;
 }
 
 .tb-ba__pane img {
   display: block;
   width: 100%;
   height: auto;
-}
-
-.tb-ba__pane--before { border-right: 2px solid var(--sf-green); }
-
-.tb-ba__flag {
-  z-index: 1;
-  top: auto;
-  bottom: 16px;
-  box-shadow: 0 2px 8px rgba(20,40,80,.2);
 }
 
 .tb-ba__pane--after .tb-ba__flag { background: var(--sf-green); color: #fff; }
@@ -2038,7 +2071,6 @@ button.sf-menu__link::after {
    at one and the same speed, so the shorter old page reaches its footer first
    and waits there; as the custom web page plays its client site. The pane is 720 x 500 of a
    720-wide capture, so the run is 1 - 500 / the capture's height. ---------- */
-.tb-ba__pane { position: relative; aspect-ratio: 720 / 500; }
 
 .tb-ba__pane img.tb-ba__run {
   position: absolute;
@@ -2072,90 +2104,8 @@ button.sf-menu__link::after {
   98%, 100% { transform: translateY(0); }
 }
 
-/* ---------- qualify pop-up: opens below the line, designed ---------- */
-.tb-tip__pop {
-  top: calc(100% + 14px);
-  bottom: auto;
-  width: min(360px, calc(100vw - 32px));
-  padding: 0;
-  overflow: visible;
-  border: 1px solid var(--sf-border);
-  box-shadow: 0 22px 48px rgba(6,20,44,.2), 0 2px 6px rgba(6,20,44,.06);
-  transform: translateY(-6px);
-}
-
-.tb-tip__pop::before { display: none; }
-
-.tb-tip__pop::after {
-  top: -7px;
-  left: 22px;
-  width: 12px;
-  height: 12px;
-  border: 0;
-  background: #fff;
-  border-left: 1px solid var(--sf-border);
-  border-top: 1px solid var(--sf-border);
-  transform: rotate(45deg);
-}
-
-.tb-tip__head {
-  display: flex !important;
-  align-items: center;
-  gap: 10px;
-  padding: 16px 18px 12px;
-  border-bottom: 1px solid var(--sf-border-soft);
-  margin: 0 !important;
-}
-
-.tb-tip__head b { margin: 0 !important; font-size: 16px; }
-
-.tb-tip__ic {
-  display: grid !important;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: var(--tb-green-tint);
-  color: var(--sf-green-ink);
-  flex: none;
-}
-
-.tb-tip__ic svg { width: 16px; height: 16px; }
-
-.tb-tip__item {
-  display: grid !important;
-  grid-template-columns: 18px minmax(0, 1fr);
-  gap: 10px;
-  padding: 12px 18px 0;
-  margin: 0 !important;
-  font-size: 14.5px;
-  line-height: 1.55;
-}
-
-.tb-tip__item:last-child { padding-bottom: 16px; }
-
-.tb-tip__item > svg {
-  width: 16px;
-  height: 16px;
-  margin-top: 3px;
-  color: var(--sf-green-ink);
-}
-
-.tb-tip__item > span { margin: 0 !important; }
-
 /* the hero clips its drifting washes; let the pop-up out past its foot, over the next band */
-.tb-hero { overflow: visible; z-index: 2; }
 .tb-hero .sf-hero__wash { overflow: hidden; }
-.tb-tip { z-index: 60; }
-
-/* "Qualified businesses only" is a note, not a call: no weight, no rule under it */
-.tb-tip__trigger {
-  font-weight: inherit;
-  color: inherit;
-  border-bottom: 0;
-}
-
-.tb-tip__trigger:hover, .tb-tip__trigger:focus-visible { color: var(--sf-navy); }
 
 /* ---------- small pieces the markup names ---------- */
 .tb-sprite { position: absolute; }
@@ -2163,12 +2113,3 @@ button.sf-menu__link::after {
 .cv-row .cv-bar--46 { width: 46%; }
 .cv-row .cv-bar--60 { width: 60%; }
 .cv-row .cv-bar--70 { width: 70%; }
-
-/* ---------- qualify pop-up on a phone: from the note's own left edge, so it
-   can't run off the screen ---------- */
-@media (max-width: 600px) {
-  .tb-note-sm { position: relative; }
-  .tb-tip { position: static; }
-  .tb-tip__pop { left: 0; width: min(360px, 100%); }
-  .tb-tip__pop::after { display: none; }
-}
