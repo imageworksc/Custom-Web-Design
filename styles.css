@@ -1332,10 +1332,9 @@ a { color: inherit; }
 }
 
 /* --------------------------------------------------------------------------
-   FAQ — its heading is a label for the list, not a headline
+   FAQ
    -------------------------------------------------------------------------- */
-.faq-title { margin-bottom: 18px; font-size: clamp(20px, 1.9vw, 24px); line-height: 1.3; }
-.faq { width: 100%; }
+.faq { width: 100%; margin-top: clamp(28px, 3vw, 44px); }
 
 /* Closed rows are quiet hairlines; the open one lifts out of the list and
    becomes a card, using the same recipe as every other card on the page. */
