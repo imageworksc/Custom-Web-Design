@@ -881,10 +881,12 @@ a { color: inherit; }
   z-index: 1;
   inline-size: 60px;
   block-size: 60px;
-  padding: 8px;
+  padding: 14px;
+  overflow: visible;
   border-radius: 50%;
   border: 1.5px solid #c3d6ea;
   background: #fff;
+  color: var(--blue);
   transition: border-color .35s var(--ease), transform .35s var(--ease), box-shadow .35s var(--ease);
 }
 .process-step h3 {
@@ -934,6 +936,7 @@ a { color: inherit; }
 .process-step--feature [open] .process-icon {
   border-color: var(--green);
   box-shadow: 0 0 0 6px rgba(128, 195, 74, .2);
+  color: var(--green-ink);
 }
 .process-step--feature h3,
 .process-step--feature summary:hover h3,
@@ -960,7 +963,7 @@ a { color: inherit; }
 @media (max-width: 600px) {
   .process::before { left: 25px; }
   .process-item summary { grid-template-columns: 52px minmax(0, 1fr) 30px; gap: 0 14px; }
-  .process-icon { inline-size: 52px; block-size: 52px; padding: 7px; }
+  .process-icon { inline-size: 52px; block-size: 52px; padding: 12px; }
   .process-step + .process-step::before { left: 66px; }
   .process-step h3 { font-size: 18px; }
   /* the copy takes the full width here, over the rail rather than across it */
