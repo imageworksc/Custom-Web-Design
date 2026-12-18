@@ -157,11 +157,15 @@
   font-size: clamp(32px, 4.2vw, 48px);
   line-height: 1.12;
   letter-spacing: -.8px;
-  /* the first sentence turns over two lines; the green one takes the third */
   max-width: 24ch;
   text-wrap: balance;
 }
 .hero h1 .accent { display: block; color: var(--green-ink); }
+
+/* The word that types itself in. Every letter holds its place from the start,
+   so "Better." never slides while it runs; --i is the letter's turn. */
+.type-letter { animation: type-in .001s linear calc(.5s + var(--i) * 55ms) backwards; }
+@keyframes type-in { from { opacity: 0; } }
 
 /* what the page is, named over the headline */
 .cw-eyebrow {
@@ -186,7 +190,7 @@
 .hero-lead { margin-top: -8px; }
 
 .hero .btn-row { margin-top: 4px; }
-.hero-note { font-size: 14px; font-weight: 600; color: var(--muted); }
+.hero-note { font-size: 14px; font-weight: 600; color: var(--muted); text-wrap: balance; }
 
 /* Staged entrance, built the way the home stages its own hero: each block
    lifts in on its own delay, and the green phrase lands last. `backwards`

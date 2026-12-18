@@ -28,7 +28,6 @@
   /* ---- surfaces ---- */
   --white: #ffffff;
   --band-tint: #f2f5f9;
-  --band-tint-warm: #f1f3f6;
   --card-top: #ffffff;
   --card-bottom: #fcfdff;
   --border: #e3eaf3;
@@ -39,12 +38,6 @@
      label still clears AA. */
   --grey-soft: #e8edf4;
   --grey-ink: #4f5f77;
-
-  /* ---- from the Nov 17 deck ----
-     The midpoint of its blue-to-green sweep (the "Look Different." headline
-     and the custom site in the illustration). */
-  --teal: #1f8fb0;
-  --spectrum: linear-gradient(100deg, var(--blue) 0%, var(--teal) 50%, var(--green-ink) 100%);
 
   /* ---- the CTA band, matching the home's #cta section ---- */
   --cta-band: linear-gradient(135deg, #1266b5, #0a2c4d);

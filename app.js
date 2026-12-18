@@ -21,6 +21,31 @@
   root.setAttribute('data-hero-anim', 'on');
 
   /* ------------------------------------------------------------------
+     One word of the headline types itself in. The markup holds the plain
+     word; it is split into letters here, hidden from assistive tech while
+     the same word is kept for it, and put back as it was once typed.
+     ------------------------------------------------------------------ */
+  function setupTyping() {
+    const word = document.querySelector('.hero .type');
+    if (!word || reduced.matches) return;
+    const text = word.textContent;
+    const spoken = document.createElement('span');
+    spoken.className = 'sr-only';
+    spoken.textContent = text;
+    const typed = document.createElement('span');
+    typed.setAttribute('aria-hidden', 'true');
+    for (const [i, letter] of [...text].entries()) {
+      const span = document.createElement('span');
+      span.className = 'type-letter';
+      span.style.setProperty('--i', i);
+      span.textContent = letter;
+      typed.append(span);
+    }
+    word.replaceChildren(spoken, typed);
+    typed.lastElementChild.addEventListener('animationend', () => { word.textContent = text; });
+  }
+
+  /* ------------------------------------------------------------------
      Entrance reveals. Only ever run once per element, and only when the
      browser both supports IntersectionObserver and the visitor has not
      asked for reduced motion.
@@ -164,8 +189,8 @@
   }
 
   /* ------------------------------------------------------------------
-     The drawings that loop, the way to the website and the homepage
-     coming together, hold still until they are on screen.
+     The drawings that loop, and the heading that rolls in step with one of
+     them, hold still until they are on screen.
      ------------------------------------------------------------------ */
   function setupLoops() {
     if (reduced.matches || !('IntersectionObserver' in window)) return;
@@ -173,13 +198,14 @@
       for (const { target, isIntersecting } of entries) target.classList.toggle('is-held', !isIntersecting);
     }, { threshold: 0.35 });
 
-    for (const drawing of document.querySelectorAll('.flow, .assembly')) {
+    for (const drawing of document.querySelectorAll('.verdict, .assembly, .direction')) {
       drawing.classList.add('is-held');
       watcher.observe(drawing);
     }
   }
 
   function init() {
+    setupTyping();
     setupReveals();
     setupAccordions();
     setupShowcase();

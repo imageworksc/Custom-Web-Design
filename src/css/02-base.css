@@ -64,7 +64,6 @@ a { color: inherit; }
   background: var(--white);
 }
 .band--tint { background: var(--band-tint); }
-.band--tint-b { background: var(--band-tint-warm); }
 
 /* Where one section ends and the next begins, ruled the way the deck rules its
    own bands. The grounds already alternate, so this is the crisp edge on top of
@@ -232,14 +231,6 @@ a { color: inherit; }
   color: #143c66;
 }
 .btn--outline:hover { border-color: #143c66; }
-
-/* The same second choice on a dark ground. */
-.btn--ghost {
-  background: transparent;
-  border-color: rgba(255, 255, 255, .4);
-  color: #fff;
-}
-.btn--ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .08); }
 
 /* The closing band's primary button is the same type at more width — the deck
    sets every button at one size. */

@@ -18,9 +18,9 @@ El proyecto tiene dos páginas:
 | Custom Web Design | <https://imageworksc.github.io/Custom-Web-Design/> |
 | Try Before You Buy | <https://imageworksc.github.io/Custom-Web-Design/try-before-you-buy/> |
 
-La primera tiene diez secciones: hero, por qué importa el diseño, cómo
-construimos (siete pasos), las tres formas de hacer una web, dirección, Try
-Before You Buy, negocios distintos, Website Evolution, preguntas y cierre. Las
+La primera tiene ocho secciones: hero, el porqué, cómo construimos (siete
+pasos), Try Before You Buy, las tres formas de hacer una web, dirección, cierre
+y preguntas. Las
 secciones de lectura van en una columna de 720px; las que llevan un gráfico
 ocupan todo el ancho.
 
@@ -37,12 +37,12 @@ Abre [`index.html`](index.html) en el navegador. No hay servidor ni dependencias
 ├── app.js               # Todo el comportamiento
 ├── build.ps1            # Ensambla los tres archivos desde src/
 ├── fonts/               # Plus Jakarta Sans (subconjunto latin, variable)
-├── images/              # La captura del hero, los sitios de la pared y la homepage que se arma
+├── images/              # La captura del hero y la homepage que se arma
 ├── embeds/              # La web del cliente que se reproduce en el hero
 ├── src/
 │   ├── head.html        # <head>: meta, Open Graph, JSON-LD
 │   ├── body.html        # Marcado de la página
-│   ├── app.js           # Reveals, acordeones, la web del hero, la pared y la homepage que se arma
+│   ├── app.js           # El titular que se escribe, reveals, acordeones, la web del hero y las pausas de los dibujos
 │   └── css/
 │       ├── 01-tokens.css   # Paleta y escalas, tomadas del home
 │       ├── 02-base.css     # Reset, tipografía, bandas, botones, utilidades
@@ -86,7 +86,7 @@ Los valores salen del `styles.css` del home, no de una aproximación:
 | Navy / Azul / Verde | `#143c66` · `#1266b5` · `#80c34a` |
 | Verde de texto | `#5c9a2e` |
 | Texto / Apagado | `#1f2b3e` · `#5a6b82` · `#7d8ea1` |
-| Bandas | `#ffffff` · `#f2f5f9` · `#f1f3f6` |
+| Bandas | `#ffffff` · `#f2f5f9` |
 | Banda CTA | `linear-gradient(135deg, #1266b5, #0a2c4d)` + trama de puntos |
 | Radio | `2px` — la esquina cuadrada de la marca |
 | Sombra de tarjeta | `0 1px 3px / 0 14px 34px rgba(20,40,80,…)` |
@@ -105,6 +105,8 @@ saltar a su ancla — una para el navegador y otra para el scroll suave.
 
 - Confirmar la URL canónica en [`src/head.html`](src/head.html) — el deck la trae
   como marcador de posición y aquí está puesta a `/custom-web-design/`
+- Completar la respuesta de precio en las preguntas: el texto recibido venía
+  cortado después del primer párrafo
 - Añadir `og:image` cuando exista la imagen
 - Conectar el formulario de Try Before You Buy: hoy valida y muestra el
   agradecimiento, pero no envía los datos a ningún sitio
