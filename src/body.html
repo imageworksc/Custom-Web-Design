@@ -104,65 +104,74 @@
            generic page, the clock runs, and they leave; the page is redesigned,
            the clock runs again, and they engage. At rest it is the second. -->
       <svg class="verdict reveal" viewBox="0 0 480 424" role="img" aria-label="A visitor lands on a website while a clock runs. On a generic page they leave; on a custom-designed one they engage.">
-        <defs><clipPath id="verdict-page"><path d="M34 80h372v212a2 2 0 0 1-2 2H36a2 2 0 0 1-2-2z"/></clipPath></defs>
-        <path class="vd-panel" d="M96 12h376v246H96z"/>
-        <path class="vd-window" d="M36 46h368a2 2 0 0 1 2 2v244a2 2 0 0 1-2 2H36a2 2 0 0 1-2-2V48a2 2 0 0 1 2-2z"/>
-        <path class="vd-dots" d="M53 63.5h.01M67 63.5h.01M81 63.5h.01"/>
-        <g clip-path="url(#verdict-page)">
-          <!-- the generic page: everything centred, everything grey -->
-          <g class="vd-plain">
-            <path d="M34 80h372v214H34z" fill="#f2f5f9"/>
-            <path d="M34 80h372v112H34z" fill="#dde5ef"/>
-            <path d="M150 120h140M172 138h96" stroke="#b4c2d3" stroke-width="6"/>
-            <path d="M186 158h68v18h-68z" fill="#b4c2d3"/>
-            <path d="M54 210h100v62H54zM170 210h100v62H170zM286 210h100v62H286z" fill="#dde5ef"/>
-          </g>
-          <!-- the same page, designed for someone -->
-          <g class="vd-custom">
-            <path d="M34 80h372v214H34z" fill="#fff"/>
-            <path d="M34 80h372v132H34z" fill="#1266b5"/>
-            <path d="M406 80v132H214z" fill="#143c66"/>
-            <path d="M406 128v84H284z" fill="#80c34a"/>
-            <path d="M56 98h34" stroke="#80c34a" stroke-width="4"/>
-            <path d="M56 126h134M56 144h92" stroke="#fff" stroke-width="7"/>
-            <path d="M52 172h74v22H52z" fill="#80c34a"/>
-            <path d="M52 230h128v46H52z" fill="#e5edf7"/>
-            <path d="M52 276l38-30 26 20 18-13 46 23z" fill="#1266b5"/>
-            <path d="M206 236h120" stroke="#143c66" stroke-width="5"/>
-            <path d="M205 254h160M205 270h128" stroke="#c3d6ea" stroke-width="3"/>
-          </g>
+        <defs>
+          <linearGradient id="verdict-blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1266b5"/><stop offset="1" stop-color="#143c66"/></linearGradient>
+        </defs>
+        <path class="vd-card" d="M34 46h372v248H34z"/>
+        <!-- the generic page: everything centred, everything grey -->
+        <g class="vd-plain">
+          <path d="M34 46h372v28H34z" fill="#f4f7fb"/>
+          <path d="M48 57h6v6h-6zM60 57h6v6h-6zM72 57h6v6h-6z" fill="#cdd7e3"/>
+          <path d="M94 56h200v8H94z" fill="#e6ecf3"/>
+          <path d="M54 88h34v8H54zM98 90h16v4H98zM120 90h16v4h-16zM142 90h16v4h-16zM352 88h34v8h-34z" fill="#dde5ef"/>
+          <path d="M140 118h160v11H140zM168 135h104v11H168zM188 172h64v16h-64z" fill="#cdd7e3"/>
+          <path d="M172 155h96v4h-96z" fill="#e1e8f0"/>
+          <path d="M54 214h104v62H54zM168 214h104v62H168zM282 214h104v62H282z" fill="#eef2f7"/>
+          <path d="M64 244h64v4H64zM64 254h84v4H64zM178 244h64v4h-64zM178 254h84v4h-84zM292 244h64v4h-64zM292 254h84v4h-84z" fill="#d9e2ec"/>
         </g>
-        <path class="vd-frame" d="M36 46h368a2 2 0 0 1 2 2v244a2 2 0 0 1-2 2H36a2 2 0 0 1-2-2V48a2 2 0 0 1 2-2zM34 80h372"/>
+        <!-- the same page, designed for someone -->
+        <g class="vd-custom">
+          <path d="M34 46h372v248H34z" fill="#fff"/>
+          <path d="M34 46h372v28H34z" fill="#f4f7fb"/>
+          <path d="M34 46h372v3H34z" fill="#80c34a"/>
+          <circle cx="51" cy="60" r="3" fill="#143c66"/><circle cx="63" cy="60" r="3" fill="#1266b5"/><circle cx="75" cy="60" r="3" fill="#80c34a"/>
+          <path d="M94 56h200v8H94z" fill="#e6ecf3"/>
+          <path d="M54 88h34v8H54zM54 118h150v11H54z" fill="#143c66"/>
+          <path d="M98 90h16v4H98zM120 90h16v4h-16zM142 90h16v4h-16zM54 155h124v4H54zM54 164h92v4H54z" fill="#bfd9fb"/>
+          <path d="M54 135h104v11H54z" fill="#5c9a2e"/>
+          <path d="M352 88h34v8h-34zM54 182h66v18H54z" fill="#80c34a"/>
+          <path d="M232 112h154v88H232z" fill="url(#verdict-blue)"/>
+          <circle cx="262" cy="136" r="8" fill="#fff" opacity=".85"/>
+          <path d="M232 200v-14c34-24 62-6 92-18s42-34 62-36v68z" fill="#5c9a2e"/>
+          <path d="M256 200c30-28 70-6 130-34v34z" fill="#80c34a"/>
+          <path d="M54 214h104v62H54zM168 214h104v62H168zM282 214h104v62H282z" fill="#fff" stroke="#e3eaf3" stroke-width="1"/>
+          <path d="M64 244h64v4H64zM178 244h64v4h-64zM292 244h64v4h-64z" fill="#143c66"/>
+          <path d="M64 254h84v4H64zM178 254h84v4h-84zM292 254h84v4h-84z" fill="#dde5ef"/>
+          <g stroke="#1266b5" stroke-width="2"><circle cx="70" cy="230" r="4.5"/><circle cx="184" cy="230" r="4.5"/><circle cx="298" cy="230" r="4.5"/></g>
+        </g>
         <!-- the clock -->
-        <path class="vd-crown" d="M406 10h12v6h-12zM412 16v4M441 31l6-6"/>
-        <circle class="vd-dial" cx="412" cy="60" r="40"/>
-        <circle class="vd-track" cx="412" cy="60" r="28"/>
-        <circle class="vd-time" cx="412" cy="60" r="28" pathLength="100" transform="rotate(-90 412 60)"/>
-        <path class="vd-hand" d="M412 60V42"/>
-        <circle cx="412" cy="60" r="2.5" fill="#143c66"/>
+        <path class="vd-card" d="M390 12h78v78h-78z"/>
+        <circle class="vd-track" cx="429" cy="51" r="26"/>
+        <circle class="vd-time" cx="429" cy="51" r="26" pathLength="100" transform="rotate(-90 429 51)"/>
+        <path class="vd-hand" d="M429 51V35"/>
+        <circle cx="429" cy="51" r="3" fill="#143c66"/>
         <!-- the two ways out -->
         <path class="vd-way" d="M220 294v22q0 14-14 14h-72q-14 0-14 14v20M220 294v22q0 14 14 14h72q14 0 14 14v20"/>
         <path class="vd-run vd-run--leave" pathLength="100" d="M220 294v22q0 14-14 14h-72q-14 0-14 14v20"/>
         <path class="vd-run vd-run--engage" pathLength="100" d="M220 294v22q0 14 14 14h72q14 0 14 14v20"/>
         <g class="vd-out">
           <rect x="52" y="364" width="136" height="50" rx="2"/>
-          <text x="134" y="395">Leave</text>
-          <path d="M94 389H76m7-7-7 7 7 7"/>
+          <circle cx="80" cy="389" r="12"/>
+          <path d="M85.5 389h-11m4.5-4.5-4.5 4.5 4.5 4.5"/>
+          <text x="138" y="395">Leave</text>
         </g>
         <g class="vd-out vd-out--left">
           <rect x="52" y="364" width="136" height="50" rx="2"/>
-          <text x="134" y="395">Leave</text>
-          <path d="M94 389H76m7-7-7 7 7 7"/>
+          <circle cx="80" cy="389" r="12"/>
+          <path d="M85.5 389h-11m4.5-4.5-4.5 4.5 4.5 4.5"/>
+          <text x="138" y="395">Leave</text>
         </g>
         <g class="vd-out">
           <rect x="246" y="364" width="148" height="50" rx="2"/>
-          <text x="334" y="395">Engage</text>
-          <path d="M271 390l6 6 11-13"/>
+          <circle cx="274" cy="389" r="12"/>
+          <path d="M268.5 389.5l4 4 7-8"/>
+          <text x="338" y="395">Engage</text>
         </g>
         <g class="vd-out vd-out--won">
           <rect x="246" y="364" width="148" height="50" rx="2"/>
-          <text x="334" y="395">Engage</text>
-          <path d="M271 390l6 6 11-13"/>
+          <circle cx="274" cy="389" r="12"/>
+          <path d="M268.5 389.5l4 4 7-8"/>
+          <text x="338" y="395">Engage</text>
         </g>
         <!-- the visitor -->
         <path class="vd-visitor" d="M0 0v30l8-7 6 14 7-3-6-13h11z"/>
@@ -419,12 +428,12 @@
           <circle cx="340" cy="214" r="6" fill="#fff"/>
         </g>
         <g class="cr-layout">
-          <path d="M62 296h248v148H62z" fill="#fff" stroke="#143c66"/>
-          <path d="M62 318h248" stroke="#143c66"/>
-          <path d="M76 307h.01M88 307h.01M100 307h.01" stroke="#143c66" stroke-width="4"/>
+          <path class="cr-window" d="M62 296h248v148H62z"/>
+          <path d="M62 296h248v22H62z" fill="#f4f7fb"/><path d="M62 296h248v3H62z" fill="#80c34a"/>
+          <circle cx="76" cy="308.5" r="2.5" fill="#143c66"/><circle cx="86" cy="308.5" r="2.5" fill="#1266b5"/><circle cx="96" cy="308.5" r="2.5" fill="#80c34a"/>
           <path d="M78 334h216v46H78z" fill="#e5edf7"/>
           <path class="cr-fill" d="M78 334h216v46H78z" fill="#1266b5"/>
-          <path d="M94 351h84M94 363h52" stroke="#fff" stroke-width="4"/>
+          <path d="M94 347h84v6H94zM94 360h52v5H94z" fill="#fff"/>
           <path d="M78 392h66v38H78zM153 392h66v38h-66z" fill="#e5edf7"/>
           <path d="M228 392h66v38h-66z" fill="#e5edf7"/>
           <path class="cr-fill" d="M228 392h66v38h-66z" fill="#80c34a"/>

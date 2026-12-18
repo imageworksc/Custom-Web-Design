@@ -725,26 +725,26 @@ a { color: inherit; }
 }
 .why-ask em { font-style: normal; color: var(--green-ink); }
 
-.vd-panel { fill: var(--tint-blue); }
-.vd-window { fill: #fff; }
-.vd-frame { stroke: var(--navy); }
-.vd-dots { stroke: #a9bfd8; stroke-width: 5; }
-.vd-dial { fill: #fff; stroke: var(--navy); }
-.vd-crown { fill: var(--navy); stroke: var(--navy); }
-.vd-track { stroke: #dbe6f2; stroke-width: 3; }
-.vd-time { stroke: var(--green); stroke-width: 3; stroke-linecap: butt; stroke-dasharray: 100; }
-.vd-hand { stroke: var(--navy); transform-origin: 412px 60px; }
-.vd-way { stroke: #b4c7dd; stroke-dasharray: 4 5; }
+/* white cards on a soft shadow, as in the brand's other pages: no outlines */
+.vd-card, .vd-out rect, .cr-window {
+  fill: #fff;
+  filter: drop-shadow(0 1px 2px rgba(20, 40, 80, .08)) drop-shadow(0 10px 16px rgba(20, 40, 80, .12));
+}
+.vd-track { stroke: #e6ecf3; stroke-width: 5; }
+.vd-time { stroke: var(--green); stroke-width: 5; stroke-linecap: butt; stroke-dasharray: 100; }
+.vd-hand { stroke: var(--navy); stroke-width: 2; transform-origin: 429px 51px; }
+.vd-way { stroke: #cbd8e6; }
 .vd-run { stroke-width: 2; stroke-dasharray: 100; }
 .vd-run--leave { stroke: var(--navy); opacity: 0; }
 .vd-run--engage { stroke: var(--green); }
-.vd-out rect { fill: #fff; stroke: #b4c7dd; }
+.vd-out circle { fill: var(--tint-blue); }
+.vd-out path { stroke: var(--blue); stroke-width: 1.75; }
 .vd-out text { font-size: 17px; font-weight: 700; text-anchor: middle; fill: var(--navy); }
-.vd-out path { stroke: var(--navy); stroke-width: 1.75; }
-.vd-out--left rect { fill: var(--navy); stroke: var(--navy); }
-.vd-out--won rect { fill: var(--green); stroke: var(--green); }
-.vd-out--left text { fill: #fff; }
-.vd-out--left path { stroke: #fff; }
+.vd-out--left rect { fill: var(--navy); }
+.vd-out--won rect { fill: var(--green); }
+.vd-out:is(.vd-out--left, .vd-out--won) circle { fill: rgba(255, 255, 255, .2); }
+.vd-out:is(.vd-out--left, .vd-out--won) path { stroke: #fff; }
+.vd-out:is(.vd-out--left, .vd-out--won) text { fill: #fff; }
 .vd-out--left { opacity: 0; }
 .vd-out--left, .vd-out--won { transform-box: fill-box; transform-origin: center; }
 .vd-visitor { fill: var(--navy); stroke: #fff; stroke-width: 2; transform: translate(379px, 398px); }
