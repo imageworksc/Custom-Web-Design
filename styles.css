@@ -693,12 +693,14 @@ a { color: inherit; }
   gap: clamp(36px, 5vw, 72px);
   align-items: center;
 }
-/* the strokes and fills of a drawing are stated in the markup or below */
+/* Every drawing is outlined in one thin line, the brand's; only bars of copy
+   and the clock's ring are heavier. */
 .verdict, .craft {
   inline-size: 100%;
   block-size: auto;
   overflow: visible;
   fill: none;
+  stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -725,27 +727,27 @@ a { color: inherit; }
 
 .vd-panel { fill: var(--tint-blue); }
 .vd-window { fill: #fff; }
-.vd-frame { stroke: var(--navy); stroke-width: 3; }
-.vd-dots { stroke: #a9bfd8; stroke-width: 8; }
-.vd-dial { fill: #fff; stroke: var(--navy); stroke-width: 3; }
-.vd-crown { fill: var(--navy); stroke: var(--navy); stroke-width: 4; }
-.vd-track { stroke: var(--tint-blue); stroke-width: 8; }
-.vd-time { stroke: var(--green); stroke-width: 8; stroke-linecap: butt; stroke-dasharray: 100; }
-.vd-hand { stroke: var(--navy); stroke-width: 4; transform-origin: 412px 60px; }
-.vd-way { stroke: #b4c7dd; stroke-width: 3; stroke-dasharray: .1 8; }
-.vd-run { stroke-width: 4; stroke-dasharray: 100; }
+.vd-frame { stroke: var(--navy); }
+.vd-dots { stroke: #a9bfd8; stroke-width: 5; }
+.vd-dial { fill: #fff; stroke: var(--navy); }
+.vd-crown { fill: var(--navy); stroke: var(--navy); }
+.vd-track { stroke: #dbe6f2; stroke-width: 3; }
+.vd-time { stroke: var(--green); stroke-width: 3; stroke-linecap: butt; stroke-dasharray: 100; }
+.vd-hand { stroke: var(--navy); transform-origin: 412px 60px; }
+.vd-way { stroke: #b4c7dd; stroke-dasharray: 4 5; }
+.vd-run { stroke-width: 2; stroke-dasharray: 100; }
 .vd-run--leave { stroke: var(--navy); opacity: 0; }
 .vd-run--engage { stroke: var(--green); }
-.vd-out rect { fill: #fff; stroke: #b4c7dd; stroke-width: 2; }
-.vd-out text { font-size: 18px; font-weight: 800; text-anchor: middle; fill: var(--navy); }
-.vd-out path { stroke: var(--navy); stroke-width: 3; }
+.vd-out rect { fill: #fff; stroke: #b4c7dd; }
+.vd-out text { font-size: 17px; font-weight: 700; text-anchor: middle; fill: var(--navy); }
+.vd-out path { stroke: var(--navy); stroke-width: 1.75; }
 .vd-out--left rect { fill: var(--navy); stroke: var(--navy); }
 .vd-out--won rect { fill: var(--green); stroke: var(--green); }
 .vd-out--left text { fill: #fff; }
 .vd-out--left path { stroke: #fff; }
 .vd-out--left { opacity: 0; }
 .vd-out--left, .vd-out--won { transform-box: fill-box; transform-origin: center; }
-.vd-visitor { fill: var(--navy); stroke: #fff; stroke-width: 3; transform: translate(379px, 398px); }
+.vd-visitor { fill: var(--navy); stroke: #fff; stroke-width: 2; transform: translate(379px, 398px); }
 
 /* Twelve seconds, two visits of the same length. Every part runs on that one
    clock, so the percentages below line up from rule to rule: the clock turns
@@ -881,7 +883,7 @@ a { color: inherit; }
   block-size: 60px;
   padding: 8px;
   border-radius: 50%;
-  border: 2px solid #c3d6ea;
+  border: 1.5px solid #c3d6ea;
   background: #fff;
   transition: border-color .35s var(--ease), transform .35s var(--ease), box-shadow .35s var(--ease);
 }
@@ -990,8 +992,8 @@ a { color: inherit; }
   fill: none;
 }
 .plan-fill { fill: #f5f9fe; }
-.plan-copy { stroke: #a9c3e2; stroke-width: 16; stroke-linecap: round; }
-.plan-frame { stroke: var(--blue); stroke-width: 4; stroke-dasharray: 12 9; }
+.plan-copy { stroke: #a9c3e2; stroke-width: 10; stroke-linecap: round; }
+.plan-frame { stroke: var(--blue); stroke-width: 3; stroke-dasharray: 10 8; }
 
 .piece {
   position: absolute;
@@ -1017,7 +1019,7 @@ a { color: inherit; }
   overflow: visible;
   fill: var(--green);
   stroke: #fff;
-  stroke-width: 4;
+  stroke-width: 2.5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -1254,12 +1256,12 @@ a { color: inherit; }
 .dirroll__track > span { line-height: 1.25; white-space: nowrap; }
 .dirhead-rest { display: block; font-size: var(--step-3); }
 
-.cr-curve { stroke: var(--blue); stroke-width: 4; }
-.cr-handles { stroke: #9cc6ee; stroke-width: 2; }
-.cr-grips { stroke: var(--blue); stroke-width: 11; }
-.cr-anchors { fill: #fff; stroke: var(--blue); stroke-width: 3; stroke-linejoin: miter; }
-.cr-rays { stroke: var(--green); stroke-width: 6; }
-.cr-cursor { fill: var(--navy); stroke: #fff; stroke-width: 3; }
+.cr-curve { stroke: var(--blue); stroke-width: 2; }
+.cr-handles { stroke: #9cc6ee; stroke-width: 1; }
+.cr-grips { stroke: var(--blue); stroke-width: 7; }
+.cr-anchors { fill: #fff; stroke: var(--blue); stroke-linejoin: miter; }
+.cr-rays { stroke: var(--green); stroke-width: 2; }
+.cr-cursor { fill: var(--navy); stroke: #fff; stroke-width: 2; }
 .cr-blade { transform-origin: 340px 214px; transform: rotate(var(--turn)); }
 .cr-blade:nth-child(1) { --turn: -64deg; }
 .cr-blade:nth-child(2) { --turn: -36deg; }
